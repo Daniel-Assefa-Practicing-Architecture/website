@@ -5,6 +5,8 @@ import { join } from 'path';
 import { locales } from '~/i18n/routing';
 import { mediaUrl } from '~/shared/data/media';
 
+import { resolveBlogSlugPath } from './blogSlug.js';
+
 const BLOG_DIR = join(process.cwd(), 'src/content/blog');
 
 /** Match post files like `slug.en.md` where the extension matches a configured locale */
@@ -84,14 +86,15 @@ export const findLatestPosts = async ({ count, locale } = {}) => {
  * @param {string} [locale='en']
  */
 export const findPostBySlug = async (slug, locale = 'en') => {
-  if (!slug) return null;
-
   const safeLocale = locales.includes(locale) ? locale : 'en';
   const tryLocales = [...new Set([safeLocale, 'en'])];
 
   for (const loc of tryLocales) {
+    // Rejects traversal/separators and pins the read inside BLOG_DIR.
+    const filepath = resolveBlogSlugPath(BLOG_DIR, slug, `.${loc}.md`);
+    if (!filepath) continue;
+
     try {
-      const filepath = join(BLOG_DIR, `${slug}.${loc}.md`);
       const raw = fs.readFileSync(filepath, 'utf-8');
       const { data: frontmatter, content } = matter(raw);
 

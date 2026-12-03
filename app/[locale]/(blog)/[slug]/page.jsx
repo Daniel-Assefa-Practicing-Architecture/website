@@ -5,6 +5,9 @@ import { notFound } from 'next/navigation';
 
 import { findPostBySlug, findLatestPosts } from '~/utils/posts';
 
+/** `html: false` — raw HTML in markdown is escaped, never injected (XSS-safe). */
+const markdown = md({ html: false });
+
 const getFormattedDate = (date) => date;
 
 export async function generateMetadata({ params }) {
@@ -61,11 +64,7 @@ async function PostBody({ params }) {
         </header>
         <div
           className="prose prose-primary-theme prose-headings:font-heading prose-headings:leading-tighter prose-img:rounded-md prose-img:shadow-lg container prose-lg max-w-none sm:max-w-3xl mx-auto mt-8 px-6 prose-headings:font-bold prose-headings:tracking-tighter dark:prose-invert sm:px-6 lg:prose-xl"
-          dangerouslySetInnerHTML={{
-            __html: md({
-              html: true,
-            }).render(post.content).replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, ''),
-          }}
+          dangerouslySetInnerHTML={{ __html: markdown.render(post.content) }}
         />
       </article>
     </section>

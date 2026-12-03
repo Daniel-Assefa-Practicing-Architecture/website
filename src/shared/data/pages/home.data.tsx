@@ -28,7 +28,6 @@ const ADDIS_MAP = STUDIO_MAP_EMBED;
 
 export function getHeroHome(locale = 'en'): HeroProps {
   return {
-    tagline: pick(locale, 'Building consultant', amCopy.heroTag),
     title: pick(locale, 'Daniel Assefa Building Consultant', amCopy.heroTitle),
     subtitle: pick(
       locale,

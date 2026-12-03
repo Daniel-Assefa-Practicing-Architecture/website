@@ -15,8 +15,10 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
     <LocalePage params={params}>
       {(locale) => (
         <>
-          <WidgetWrapper id="portfolio-hero" hasBackground containerClass="max-w-4xl">
+          <WidgetWrapper id="portfolio-hero" hasBackground containerClass="max-w-4xl py-8 md:py-10 lg:py-12">
             <Headline
+              containerClass="mb-2 md:mb-4"
+              taglineClass="text-lg"
               header={{
                 tagline: pick(locale, 'Selected work', amCopy.portfolioTag),
                 title: pick(locale, 'Daniel Assefa Building Consultant', amCopy.portfolioTitle),

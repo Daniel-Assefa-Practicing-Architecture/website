@@ -30,6 +30,7 @@ type HeadlineProps = {
   containerClass?: string;
   titleClass?: string;
   subtitleClass?: string;
+  taglineClass?: string;
 };
 
 type Icon = TablerIcon;

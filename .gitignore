@@ -18,6 +18,10 @@
 # storybook
 /storybook-static
 
+# local S3 download dumps
+/s3-downloads
+/s3-downloads.zip
+
 # misc
 .DS_Store
 *.pem

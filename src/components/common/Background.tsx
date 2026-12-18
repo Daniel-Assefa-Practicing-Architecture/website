@@ -5,7 +5,7 @@ const Background = ({ children, hasBackground }: BackgroundProps) => {
     <div
       className={`absolute inset-0 ${
         hasBackground
-          ? 'bg-cream/60 dark:bg-slate-900/70'
+          ? 'bg-stone-100 dark:bg-slate-900/70'
           : 'bg-transparent'
       }`}
     >

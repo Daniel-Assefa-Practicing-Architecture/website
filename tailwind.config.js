@@ -51,8 +51,8 @@ export default {
           900: '#5a3628',
         },
         forest: '#013328',
-        cream: '#e3dcd2',
-        paper: '#f6f2ec',
+        cream: '#ffffff',
+        paper: '#ffffff',
         ink: '#100c0d',
         terracotta: '#cc8b65',
         issue: {

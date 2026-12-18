@@ -14,7 +14,7 @@ import { CallToActionType } from '~/shared/types';
 import { useTranslations } from 'next-intl';
 
 const navLinkClass =
-  'flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-base font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-cream/60 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300 md:w-auto md:justify-start md:py-2 md:text-sm';
+  'flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-base font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-stone-100 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300 lg:w-auto lg:justify-start lg:px-3 lg:py-2 lg:text-sm';
 
 const Header = () => {
   const t = useTranslations();
@@ -65,12 +65,12 @@ const Header = () => {
     if (!isToggleMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    if (window.matchMedia('(max-width: 767px)').matches) {
+    if (window.matchMedia('(max-width: 1023px)').matches) {
       document.body.style.overflow = 'hidden';
     }
 
     const closeOnDesktop = () => {
-      if (window.innerWidth >= 768) {
+      if (window.innerWidth >= 1024) {
         setIsToggleMenuOpen(false);
         setIsDropdownOpen(updatedIsDropdownOpen as boolean[]);
       }
@@ -87,11 +87,11 @@ const Header = () => {
     <header
       className={`top-0 z-40 w-full flex-none border-b border-ink/10 bg-paper/95 backdrop-blur-md transition-all duration-100 ease-in dark:border-white/10 dark:bg-slate-950/95 ${
         isSticky ? 'sticky' : 'relative'
-      } ${isToggleMenuOpen ? 'max-md:fixed max-md:inset-0 max-md:z-50 max-md:h-svh md:h-auto' : 'h-auto'}`}
+      } ${isToggleMenuOpen ? 'max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:h-svh lg:h-auto' : 'h-auto'}`}
       id="header"
     >
-      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 md:h-auto md:flex-row md:items-center md:justify-between lg:px-8">
-        <div className="flex w-full items-center justify-between py-4 md:w-auto md:py-0">
+      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 lg:h-auto lg:flex-row lg:items-center lg:justify-between lg:px-8">
+        <div className="flex w-full items-center justify-between py-4 lg:w-auto lg:py-0">
           <Link
             className="flex items-center"
             href="/"
@@ -102,21 +102,22 @@ const Header = () => {
           >
             <Logo />
           </Link>
-          <div className="flex items-center gap-1 md:hidden">
+          <div className="flex items-center gap-0.5 lg:hidden">
             {showLanguageSelector && <LanguageSelector />}
+            {showToggleTheme && <ToggleDarkMode />}
             <ToggleMenu handleToggleMenuOnClick={handleToggleMenuOnClick} isToggleMenuOpen={isToggleMenuOpen} />
           </div>
         </div>
 
         <nav
-          className={`${isToggleMenuOpen ? 'flex' : 'hidden'} min-h-0 w-full flex-1 flex-col overflow-y-auto pb-28 md:flex md:w-auto md:flex-none md:flex-row md:items-center md:overflow-visible md:pb-0 ${
-            position === 'right' ? 'md:justify-end' : position === 'left' ? 'md:justify-start' : 'md:justify-center'
+          className={`${isToggleMenuOpen ? 'flex' : 'hidden'} min-h-0 w-full flex-1 flex-col overflow-y-auto pb-28 lg:flex lg:w-auto lg:flex-none lg:flex-row lg:items-center lg:overflow-visible lg:pb-0 ${
+            position === 'right' ? 'lg:justify-end' : position === 'left' ? 'lg:justify-start' : 'lg:justify-center'
           } text-ink dark:text-stone-200`}
           aria-label={t('Header.mainNavigation')}
         >
           <ul
             ref={ref}
-            className="flex w-full flex-col gap-1 pt-2 text-lg md:m-0 md:flex-row md:items-center md:gap-0.5 md:pt-0 md:text-base"
+            className="flex w-full flex-col gap-1 pt-2 text-lg lg:m-0 lg:flex-row lg:items-center lg:gap-0.5 lg:pt-0 lg:text-base"
           >
             {links &&
               links.map(({ label, href, icon: Icon, links }, index) => (
@@ -141,12 +142,12 @@ const Header = () => {
                       <ul
                         className={`${
                           isDropdownOpen[index] ? 'mt-1 flex' : 'hidden'
-                        } flex-col gap-0.5 pl-3 md:absolute md:left-0 md:top-full md:z-[60] md:mt-2 md:min-w-[220px] md:rounded-2xl md:border md:border-ink/10 md:bg-paper md:p-2 md:pl-2 md:shadow-xl md:dark:border-white/10 md:dark:bg-slate-900`}
+                        } flex-col gap-0.5 pl-3 lg:absolute lg:left-0 lg:top-full lg:z-[60] lg:mt-2 lg:min-w-[220px] lg:rounded-2xl lg:border lg:border-ink/10 lg:bg-paper lg:p-2 lg:pl-2 lg:shadow-xl lg:dark:border-white/10 lg:dark:bg-slate-900`}
                       >
                         {links.map(({ label: label2, href: href2 }, index2) => (
                           <li key={`item-link-${index2}`}>
                             <Link
-                              className="block whitespace-nowrap rounded-xl px-4 py-2.5 text-sm text-ink/80 transition-colors hover:bg-cream/70 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300"
+                              className="block whitespace-nowrap rounded-xl px-4 py-2.5 text-sm text-ink/80 transition-colors hover:bg-stone-100 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300"
                               href={href2 as string}
                               onClick={() =>
                                 isToggleMenuOpen ? handleToggleMenuOnClick() : handleCloseDropdownOnClick(index)
@@ -178,26 +179,24 @@ const Header = () => {
         <div
           className={`${
             isToggleMenuOpen ? 'flex' : 'hidden'
-          } fixed inset-x-0 bottom-0 z-50 w-full items-center justify-between border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 md:static md:z-auto md:w-auto md:justify-end md:border-none md:bg-transparent md:p-0`}
+          } fixed inset-x-0 bottom-0 z-50 w-full items-center justify-between border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 lg:static lg:z-auto lg:flex lg:w-auto lg:justify-end lg:border-none lg:bg-transparent lg:p-0`}
         >
-          <div className="flex w-full items-center justify-between md:w-auto md:gap-2">
-            {showToggleTheme && <ToggleDarkMode />}
-            {showLanguageSelector && (
-              <span className="hidden md:inline">
-                <LanguageSelector />
-              </span>
-            )}
-            {showRssFeed && (
-              <Link
-                className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 hover:bg-cream/70 hover:text-primary-700 focus:outline-none dark:text-stone-400 dark:hover:bg-white/5"
-                aria-label={t('Header.rssFeed')}
-                href=""
-              >
-                <IconRss className="h-5 w-5" />
-              </Link>
-            )}
+          <div className="flex w-full items-center justify-between lg:w-auto lg:gap-2">
+            <div className="hidden items-center gap-1 lg:flex">
+              {showToggleTheme && <ToggleDarkMode />}
+              {showLanguageSelector && <LanguageSelector />}
+              {showRssFeed && (
+                <Link
+                  className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 hover:bg-stone-100 hover:text-primary-700 focus:outline-none dark:text-stone-400 dark:hover:bg-white/5"
+                  aria-label={t('Header.rssFeed')}
+                  href=""
+                >
+                  <IconRss className="h-5 w-5" />
+                </Link>
+              )}
+            </div>
             {actions && actions.length > 0 && (
-              <div className="ml-4 flex w-max flex-wrap justify-end rtl:ml-0 rtl:mr-4">
+              <div className="ml-auto flex w-max flex-wrap justify-end lg:ml-1 rtl:ml-0 rtl:mr-1">
                 {actions.map((callToAction, index) => {
                   const action = callToAction as CallToActionType;
                   return (

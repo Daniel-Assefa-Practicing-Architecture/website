@@ -17,7 +17,9 @@
     "selectLanguage": "ቋንቋ ይምረጡ",
     "switchToLight": "ወደ ብርሃን ዘይቤ ይቀይሩ",
     "switchToDark": "ወደ ጨለማ ዘይቤ ይቀይሩ",
-    "toggleDark": "ጨለማ ዘይቤ ቀይር"
+    "toggleDark": "ጨለማ ዘይቤ ቀይር",
+    "dark": "ጨለማ",
+    "light": "ብርሃን"
   },
   "Cookie": {
     "title": "ኩኪዎች በዚህ ጣቢያ",

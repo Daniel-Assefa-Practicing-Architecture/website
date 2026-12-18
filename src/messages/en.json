@@ -17,7 +17,9 @@
     "selectLanguage": "Select language",
     "switchToLight": "Switch to light mode",
     "switchToDark": "Switch to dark mode",
-    "toggleDark": "Toggle dark mode"
+    "toggleDark": "Toggle dark mode",
+    "dark": "Dark",
+    "light": "Light"
   },
   "Cookie": {
     "title": "Cookies on this site",

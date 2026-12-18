@@ -53,8 +53,8 @@
 
   /* Named palette tokens */
   --color-forest: #013328;
-  --color-cream: #e3dcd2;
-  --color-paper: #f6f2ec;
+  --color-cream: #ffffff;
+  --color-paper: #ffffff;
   --color-terracotta: #cc8b65;
   --color-ink: #100c0d;
 
@@ -65,18 +65,18 @@
   --color-issue-black: #0a0a0a;
 
   /* Warm neutral scale (stone / gray harmonised with the cream) */
-  --color-stone-50: #faf7f3;
-  --color-stone-100: #f3eee7;
-  --color-stone-200: #e3dcd2;
+  --color-stone-50: #fafafa;
+  --color-stone-100: #f4f4f5;
+  --color-stone-200: #e4e4e7;
   --color-stone-300: #cec5b9;
   --color-stone-400: #a89e92;
   --color-stone-500: #7b7268;
   --color-stone-600: #575049;
   --color-stone-700: #3c3732;
 
-  --color-gray-50: #faf7f3;
-  --color-gray-100: #f3eee7;
-  --color-gray-200: #e3dcd2;
+  --color-gray-50: #fafafa;
+  --color-gray-100: #f4f4f5;
+  --color-gray-200: #e4e4e7;
   --color-gray-300: #cec5b9;
   --color-gray-400: #a1968a;
   --color-gray-500: #786f65;
@@ -386,7 +386,7 @@
   margin: 1.5rem;
   font-size: 0;
   border-radius: 0.5rem;
-  background-color: #f6f2ec;
+  background-color: #ffffff;
   box-shadow: -0.5rem 0.75rem 1.5rem rgba(1, 19, 15, 0.4);
   overflow: hidden;
 }
@@ -438,7 +438,7 @@
   padding: 1.75rem 1.25rem 2rem;
   border: 1px solid rgba(1, 51, 40, 0.12);
   border-radius: 2rem;
-  background: linear-gradient(160deg, #fbf9f5 0%, #f6f2ec 55%, #efe9df 100%);
+  background: linear-gradient(160deg, #ffffff 0%, #fafafa 55%, #f1f1f2 100%);
   box-shadow: 0 24px 48px -36px rgba(1, 51, 40, 0.45);
 }
 
@@ -537,7 +537,7 @@
 }
 
 .dark .practice-board__title {
-  color: #f6f2ec;
+  color: #ffffff;
 }
 
 .practice-board__copy {

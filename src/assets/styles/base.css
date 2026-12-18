@@ -58,6 +58,12 @@
   --color-terracotta: #cc8b65;
   --color-ink: #100c0d;
 
+  /* Editorial signal colors from the reference cards: red, blue, orange on black */
+  --color-issue-red: #e23d30;
+  --color-issue-blue: #52a8d9;
+  --color-issue-orange: #e6883a;
+  --color-issue-black: #0a0a0a;
+
   /* Warm neutral scale (stone / gray harmonised with the cream) */
   --color-stone-50: #faf7f3;
   --color-stone-100: #f3eee7;

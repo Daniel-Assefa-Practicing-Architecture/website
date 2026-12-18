@@ -61,7 +61,15 @@ const SelectedProjects = ({
                 />
               </div>
               <div className="pt-4">
-                <p className="text-xs font-medium text-highlight-700 dark:text-highlight-300 sm:text-sm">
+                <p className="flex items-center gap-2 text-xs font-medium text-highlight-700 dark:text-highlight-300 sm:text-sm">
+                  <span
+                    aria-hidden
+                    className={`h-2 w-2 rounded-full ${
+                      ['bg-issue-red', 'bg-issue-blue', 'bg-issue-orange', 'bg-primary-600'][
+                        Number(project.id) % 4
+                      ]
+                    }`}
+                  />
                   {getProjectTypeLabel(project.type, locale)}
                 </p>
                 <h3 className="font-heading mt-1.5 text-xl font-normal leading-tight tracking-tight text-ink transition-colors group-hover:text-primary-700 dark:text-cream dark:group-hover:text-highlight-300 sm:text-2xl">

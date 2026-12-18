@@ -90,8 +90,8 @@ export function getContentHomeOne(locale = 'en'): ContentProps {
     },
     content: pick(
       locale,
-      'Daniel Assefa Building Consultant leads design from first idea to completed building. The studio brings more than 18 years of residential, commercial, civic, and sacred work across Ethiopia, with a focus on careful construction, budgeting, and lasting craft.',
-      amCopy.aboutLead,
+      'Daniel Assefa Building Consultant leads design from first idea to completed building. The studio brings more than 18 years of residential, commercial, civic, and sacred work across Ethiopia, with a focus on careful construction, budgeting, and lasting craft. The practice has employed more than 100 people and offered internships to emerging engineers and architects.',
+      `${amCopy.aboutLead} ልምዱ ከ100 በላይ ሰዎችን ቀጥሯል፣ ለቀጣዩ ትውልድ መሐንዲሶችና አርክቴክቶችም የሥራ ልምምድ እድል ሰጥቷል።`,
     ),
     image: { src: mediaUrl('/images/church.jpg'), alt: pick(locale, 'Architecture across Ethiopia', 'በኢትዮጵያ ሥነ ሕንፃ') },
     isReversed: false,
@@ -108,6 +108,10 @@ export function getStatsHome(locale = 'en'): StatsProps {
       { title: 110, description: pick(locale, 'Projects', amCopy.projects) },
       { title: 50, description: pick(locale, 'Clients', amCopy.clients) },
       { title: 4, description: pick(locale, 'Church renovations', amCopy.churchRenovations) },
+      {
+        title: '100+',
+        description: pick(locale, 'People employed & interns', 'የተቀጠሩ ሰዎች እና ተለማማጆች'),
+      },
     ],
   };
 }

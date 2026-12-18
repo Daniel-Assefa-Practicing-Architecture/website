@@ -55,6 +55,12 @@ export default {
         paper: '#f6f2ec',
         ink: '#100c0d',
         terracotta: '#cc8b65',
+        issue: {
+          red: '#e23d30',
+          blue: '#52a8d9',
+          orange: '#e6883a',
+          black: '#0a0a0a',
+        },
       },
     },
   },

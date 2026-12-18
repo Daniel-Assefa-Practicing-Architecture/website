@@ -6,6 +6,8 @@ import { IconArrowUpRight, IconSearch } from '@tabler/icons-react';
 import { Link } from '~/i18n/navigation';
 import { getServicesContent } from '~/shared/data/pages/services.data';
 
+const categoryDotTones = ['bg-issue-blue', 'bg-issue-orange', 'bg-issue-red', 'bg-primary-600'];
+
 export default function ServicesExplorer({ locale = 'en' }: { locale?: string }) {
   const t = useTranslations('Services');
   const content = useMemo(() => getServicesContent(locale), [locale]);
@@ -107,11 +109,15 @@ export default function ServicesExplorer({ locale = 'en' }: { locale?: string })
       </div>
 
       <div className="mt-14 space-y-20 md:mt-20 md:space-y-28">
-        {filteredCategories.map((category) => (
+        {filteredCategories.map((category, categoryIndex) => (
           <section key={category.id} id={`service-category-${category.id}`} className="scroll-mt-28">
             <div className="grid gap-6 md:grid-cols-12 md:items-end md:gap-10">
               <div className="md:col-span-8">
-                <p className="text-sm font-semibold text-highlight-700 dark:text-highlight-300">
+                <p className="flex items-center gap-2.5 text-sm font-semibold text-highlight-700 dark:text-highlight-300">
+                  <span
+                    aria-hidden
+                    className={`h-2.5 w-2.5 rounded-full ${categoryDotTones[categoryIndex % categoryDotTones.length]}`}
+                  />
                   {category.title}
                 </p>
                 <h2 className="font-heading mt-3 max-w-4xl text-balance text-3xl font-normal leading-[1.12] tracking-[-0.03em] text-ink dark:text-cream md:text-4xl lg:text-[2.65rem]">

@@ -7,6 +7,12 @@ import ServicesExplorer from '~/components/widgets/ServicesExplorer';
 import { getSelectedProjectsHome } from '~/shared/data/pages/home.data';
 import { getCallToActionServices, getServicesContent } from '~/shared/data/pages/services.data';
 
+const bandTones = [
+  { card: 'bg-issue-red text-cream', circle: 'bg-white/10', ring: 'border-cream/20' },
+  { card: 'bg-issue-blue text-ink', circle: 'bg-ink/10', ring: 'border-ink/15' },
+  { card: 'bg-issue-orange text-ink', circle: 'bg-ink/10', ring: 'border-ink/15' },
+];
+
 export async function generateMetadata({
   params,
 }: {
@@ -26,31 +32,49 @@ export default function Page({ params }: { params: Promise<{ locale: string }> }
           <>
             <ServicesExplorer locale={locale} />
 
-            <section className="not-prose relative overflow-hidden bg-primary-900 text-cream dark:bg-slate-950">
+            <section className="not-prose relative overflow-hidden bg-issue-black text-cream">
               <div
                 aria-hidden
-                className="pointer-events-none absolute -right-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-highlight-500/10 blur-3xl"
+                className="pointer-events-none absolute -right-24 -top-32 h-[26rem] w-[26rem] rounded-full bg-issue-blue/15 blur-3xl"
+              />
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-32 left-1/4 h-[22rem] w-[22rem] rounded-full bg-issue-orange/10 blur-3xl"
               />
               <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8 lg:py-28">
                 <div className="max-w-3xl">
-                  <p className="text-sm font-semibold text-highlight-300">{band.label}</p>
-                  <h2 className="font-heading mt-4 text-balance text-3xl font-normal leading-[1.05] tracking-[-0.03em] text-cream sm:text-4xl lg:text-5xl">
+                  <p className="text-sm font-semibold text-issue-orange">{band.label}</p>
+                  <h2 className="font-heading mt-4 text-balance text-4xl font-normal leading-[1.02] tracking-[-0.03em] text-cream sm:text-5xl lg:text-6xl">
                     {band.title}
                   </h2>
                   <p className="mt-5 max-w-2xl text-lg leading-relaxed text-cream/70">{band.subtitle}</p>
                 </div>
-                <div className="mt-12 grid gap-x-8 gap-y-10 md:grid-cols-3">
-                  {band.items.map((item, index) => (
-                    <article key={`service-band-${index}`} className="border-t border-cream/20 pt-6">
-                      <span className="font-heading text-sm text-highlight-300">
-                        {String(index + 1).padStart(2, '0')}
-                      </span>
-                      <h3 className="font-heading mt-4 text-2xl font-normal leading-tight text-cream">
-                        {item.title}
-                      </h3>
-                      <p className="mt-3 text-base leading-relaxed text-cream/70">{item.description}</p>
-                    </article>
-                  ))}
+                <div className="mt-12 grid gap-4 md:grid-cols-3">
+                  {band.items.map((item, index) => {
+                    const tone = bandTones[index % bandTones.length];
+                    return (
+                      <article
+                        key={`service-band-${index}`}
+                        className={`relative flex min-h-[19rem] flex-col overflow-hidden rounded-[1.75rem] p-7 md:min-h-[22rem] md:p-8 ${tone.card}`}
+                      >
+                        <span
+                          aria-hidden
+                          className={`pointer-events-none absolute -bottom-24 -right-16 h-60 w-60 rounded-full ${tone.circle}`}
+                        />
+                        <span
+                          aria-hidden
+                          className={`pointer-events-none absolute -bottom-8 -right-2 h-32 w-32 rounded-full border ${tone.ring}`}
+                        />
+                        <span className="font-heading relative text-sm opacity-75">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <h3 className="font-heading relative mt-6 text-3xl font-normal leading-[1.05] tracking-[-0.025em] md:text-[2.1rem]">
+                          {item.title}
+                        </h3>
+                        <p className="relative mt-4 text-base leading-relaxed opacity-80">{item.description}</p>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
             </section>

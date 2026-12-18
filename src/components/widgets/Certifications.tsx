@@ -7,6 +7,7 @@ type CertificationsProps = FeaturesProps & {
 };
 
 const icons = [IconCompass, IconCompass, IconRuler2, IconRuler2];
+const iconColors = ['text-highlight-300', 'text-issue-blue', 'text-issue-orange', 'text-issue-red'];
 
 const Certifications = ({ header, items, id, callToAction }: CertificationsProps) => {
   if (!items?.length) return null;
@@ -43,7 +44,7 @@ const Certifications = ({ header, items, id, callToAction }: CertificationsProps
                 className="border-t border-cream/20 pt-6"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-highlight-300">
+                  <span className={iconColors[index % iconColors.length]}>
                     <Icon className="h-8 w-8" stroke={1.3} aria-hidden />
                   </span>
                   <span className="font-heading text-sm text-cream/40">

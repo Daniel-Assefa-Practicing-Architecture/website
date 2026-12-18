@@ -6,8 +6,8 @@ export function getHeroAbout(locale = 'en'): HeroProps {
     title: pick(locale, 'Our people', 'ሰዎቻችን'),
     subtitle: pick(
       locale,
-      'The architects, supervisors, and designers behind the practice in Addis Ababa.',
-      'በአዲስ አበባ ከልምዱ ጀርባ ያሉት አርክቴክቶች፣ ተቆጣጣሪዎች እና ንድፍ አውጪዎች።',
+      'The engineers, architects, and designers behind the practice in Addis Ababa. We have employed more than 100 people and offered internships to emerging professionals.',
+      'በአዲስ አበባ ከልምዱ ጀርባ ያሉት መሐንዲሶች፣ አርክቴክቶች እና ንድፍ አውጪዎች። ከ100 በላይ ሰዎችን ቀጥረናል፣ ለታዳሽ ባለሙያዎችም የሥራ ልምምድ እድል ሰጥተናል።',
     ),
   };
 }
@@ -18,43 +18,44 @@ export function getTeamAbout(locale = 'en'): TeamProps {
     hasBackground: false,
     teams: [
       {
-        name: 'Yonas Abate',
-        occupation: pick(locale, 'Associate Architect', 'ተባባሪ አርክቴክት'),
+        name: 'Daniel Assefa',
+        occupation: pick(locale, 'CEO & Founder · Architect & Urban Planner', 'ዋና ሥራ አስፈጻሚ እና መሥራች · አርክቴክት እና የከተማ ዕቅድ ባለሙያ'),
         bio: pick(
           locale,
-          'Leads design for residential and community projects.',
-          'የመኖሪያ እና የማኅበረሰብ ፕሮጀክቶች ንድፍ ያመራል።',
+          'Leads the practice and its design, engineering, and construction teams.',
+          'ልምዱን እና የንድፍ፣ የምህንድስና እና የግንባታ ቡድኖቹን ይመራል።',
         ),
         image: {
-          src: '/images/people/yonas-abate.jpg',
-          alt: pick(locale, 'Portrait of Yonas Abate', 'የዮናስ አባቴ ምስል'),
+          src: '/images/people/daniel-assefa.jpg',
+          alt: pick(locale, 'Portrait of Daniel Assefa', 'የዳንኤል አሰፋ ምስል'),
         },
+      },
+      {
+        name: 'Yonas Abate',
+        occupation: pick(locale, 'Civil Engineer', 'ሲቪል መሐንዲስ'),
+        bio: pick(
+          locale,
+          'Works across site design, structures, and construction coordination.',
+          'በጣቢያ ንድፍ፣ በአወቃቀር እና በግንባታ ቅንጅት ውስጥ ይሠራል።',
+        ),
       },
       {
         name: 'Liya Daniel',
-        occupation: pick(locale, 'Project Architect', 'የፕሮጀክት አርክቴክት'),
+        occupation: pick(locale, 'Structural Engineer', 'የአወቃቀር መሐንዲስ'),
         bio: pick(
           locale,
-          'Coordinates project documents from concept through handover.',
-          'ከፅንሰ-ሐሳብ እስከ ማስረከብ የፕሮጀክት ሰነዶችን ታስተባብራለች።',
+          'Coordinates structural design and project documentation from concept through handover.',
+          'ከፅንሰ-ሐሳብ እስከ ማስረከብ የአወቃቀር ንድፍን እና የፕሮጀክት ሰነዶችን ታስተባብራለች።',
         ),
-        image: {
-          src: '/images/people/liya-daniel.jpg',
-          alt: pick(locale, 'Portrait of Liya Daniel', 'የሊያ ዳንኤል ምስል'),
-        },
       },
       {
-        name: 'Samuel Bekele',
-        occupation: pick(locale, 'Construction Supervisor', 'የግንባታ ተቆጣጣሪ'),
+        name: 'Tsehay Shume',
+        occupation: pick(locale, 'Project Engineer', 'የፕሮጀክት መሐንዲስ'),
         bio: pick(
           locale,
-          'Tracks quality, safety, and contract compliance on site.',
-          'በጣቢያ ላይ ጥራት፣ ደህንነት እና የውል ተገዢነትን ይከታተላል።',
+          'Oversees site delivery, quality, and coordination with contractors.',
+          'በጣቢያ አፈጻጸም፣ ጥራት እና ከተቋራጮች ጋር ቅንጅት ላይ ክትትል ያደርጋል።',
         ),
-        image: {
-          src: '/images/people/samuel-bekele.jpg',
-          alt: pick(locale, 'Portrait of Samuel Bekele', 'የሳሙኤል በቀለ ምስል'),
-        },
       },
     ],
   };

@@ -13,6 +13,9 @@ import CTA from '../common/CTA';
 import { CallToActionType } from '~/shared/types';
 import { useTranslations } from 'next-intl';
 
+const navLinkClass =
+  'flex items-center rounded-full px-3.5 py-2 text-sm font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-cream/60 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300';
+
 const Header = () => {
   const t = useTranslations();
   const { links, actions, isSticky, showToggleTheme, showRssFeed, showLanguageSelector, position } = headerData;
@@ -60,16 +63,16 @@ const Header = () => {
 
   return (
     <header
-      className={`top-0 z-40 mx-auto w-full flex-none bg-white transition-all duration-100 ease-in dark:bg-slate-900 md:bg-white/90 md:backdrop-blur-sm dark:md:bg-slate-900/90 ${
+      className={`top-0 z-40 mx-auto w-full flex-none border-b border-ink/10 bg-paper/90 backdrop-blur-md transition-all duration-100 ease-in dark:border-white/10 dark:bg-slate-950/90 ${
         isSticky ? 'sticky' : 'relative'
       } ${isToggleMenuOpen ? 'h-screen md:h-auto' : 'h-auto'}`}
       id="header"
     >
-      <div className="mx-auto w-full max-w-7xl md:flex md:justify-between md:py-3.5 md:px-4">
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <div
-          className={`flex justify-between py-3 px-3 md:py-0 md:px-0 ${
+          className={`flex items-center justify-between py-4 md:py-0 ${
             isToggleMenuOpen
-              ? 'md:bg-transparent md:dark:bg-transparent md:border-none bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-600'
+              ? 'border-b border-ink/10 bg-paper dark:border-white/10 dark:bg-slate-950 md:border-none md:bg-transparent'
               : ''
           }`}
         >
@@ -88,42 +91,44 @@ const Header = () => {
           </div>
         </div>
         <nav
-          className={`${isToggleMenuOpen ? 'block px-3' : 'hidden'} h-screen md:w-full ${
+          className={`${isToggleMenuOpen ? 'block' : 'hidden'} h-screen md:flex md:h-auto md:items-center md:overflow-visible ${
             position === 'right' ? 'justify-end' : position === 'left' ? 'justify-start' : 'justify-center'
-          } w-auto overflow-y-auto dark:text-slate-200 md:mx-5 md:flex md:h-auto md:items-center md:overflow-visible`}
+          } w-auto overflow-y-auto text-ink dark:text-stone-200`}
           aria-label="Main navigation"
         >
           <ul
             ref={ref}
-            className="flex w-full flex-col mt-2 mb-36 md:m-0 text-xl md:w-auto md:flex-row md:self-center md:pt-0 md:text-base"
+            className="mt-4 mb-36 flex w-full flex-col gap-1 text-lg md:m-0 md:flex-row md:items-center md:gap-0.5 md:self-center md:text-base"
           >
             {links &&
               links.map(({ label, href, icon: Icon, links }, index) => (
-                <li key={`item-link-${index}`} className={links?.length ? 'dropdown' : ''}>
+                <li key={`item-link-${index}`} className={links?.length ? 'relative' : ''}>
                   {links && links.length ? (
                     <>
                       <button
-                        className="flex items-center px-4 py-3 font-medium transition duration-150 ease-in-out hover:text-gray-900 dark:hover:text-white"
+                        type="button"
+                        className={navLinkClass}
                         onClick={() => handleDropdownOnClick(index)}
+                        aria-expanded={!!isDropdownOpen[index]}
                       >
-                        {t(label || '')} {' '}
+                        {t(label || '')}{' '}
                         {Icon && (
                           <Icon
                             className={`${
                               isDropdownOpen[index] ? 'rotate-180' : ''
-                            } ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden h-3.5 w-3.5 md:inline`}
+                            } ml-1 hidden h-3.5 w-3.5 transition-transform md:inline`}
                           />
                         )}
                       </button>
                       <ul
                         className={`${
-                          isDropdownOpen[index] ? 'block' : 'md:hidden'
-                        } z-[60] rounded-lg border border-gray-200 bg-white py-1 pl-4 font-medium shadow-xl dark:border-slate-600 dark:bg-slate-900 md:absolute md:min-w-[220px] md:pl-0 md:shadow-xl`}
+                          isDropdownOpen[index] ? 'mt-1 block' : 'md:hidden'
+                        } z-[60] rounded-2xl border border-ink/10 bg-paper p-2 pl-4 font-medium shadow-xl dark:border-white/10 dark:bg-slate-900 md:absolute md:min-w-[220px] md:pl-2`}
                       >
                         {links.map(({ label: label2, href: href2 }, index2) => (
                           <li key={`item-link-${index2}`}>
                             <Link
-                              className="whitespace-no-wrap block py-2 px-5 first:rounded-t last:rounded-b dark:hover:bg-gray-700 md:hover:bg-gray-200"
+                              className="block whitespace-nowrap rounded-xl px-4 py-2.5 text-sm text-ink/80 transition-colors hover:bg-cream/70 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300"
                               href={href2 as string}
                               onClick={() =>
                                 isToggleMenuOpen ? handleToggleMenuOnClick() : handleCloseDropdownOnClick(index)
@@ -137,7 +142,7 @@ const Header = () => {
                     </>
                   ) : (
                     <Link
-                      className="flex items-center px-4 py-3 font-medium transition duration-150 ease-in-out hover:text-gray-900 dark:hover:text-white"
+                      className={navLinkClass}
                       href={href as string}
                       onClick={() => (isToggleMenuOpen ? handleToggleMenuOnClick() : handleDropdownOnClick(index))}
                     >
@@ -151,9 +156,9 @@ const Header = () => {
         <div
           className={`${
             isToggleMenuOpen ? 'block' : 'hidden'
-          } fixed bottom-0 left-0 w-full justify-end p-3 md:static md:mb-0 md:flex md:w-auto md:self-center md:p-0 md:bg-transparent md:dark:bg-transparent md:border-none bg-white dark:bg-slate-900 border-t border-gray-200 dark:border-slate-600`}
+          } fixed bottom-0 left-0 w-full justify-end border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 md:static md:mb-0 md:flex md:w-auto md:items-center md:self-center md:border-none md:bg-transparent md:p-0`}
         >
-          <div className="flex w-full items-center justify-between md:w-auto">
+          <div className="flex w-full items-center justify-between md:w-auto md:gap-2">
             {showToggleTheme && <ToggleDarkMode />}
             {showLanguageSelector && (
               <span className="hidden md:inline">
@@ -162,7 +167,7 @@ const Header = () => {
             )}
             {showRssFeed && (
               <Link
-                className="text-muted inline-flex items-center rounded-lg p-2.5 text-sm hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
+                className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 hover:bg-cream/70 hover:text-primary-700 focus:outline-none dark:text-stone-400 dark:hover:bg-white/5"
                 aria-label="RSS Feed"
                 href=""
               >
@@ -170,7 +175,7 @@ const Header = () => {
               </Link>
             )}
             {actions && actions.length > 0 && (
-              <div className="ml-4 rtl:ml-0 rtl:mr-4 flex w-max flex-wrap justify-end">
+              <div className="ml-4 flex w-max flex-wrap justify-end rtl:ml-0 rtl:mr-4">
                 {actions.map((callToAction, index) => {
                   const action = callToAction as CallToActionType;
                   return (
@@ -180,7 +185,7 @@ const Header = () => {
                         ...action,
                         text: action.text ? t(action.text) : action.text,
                       }}
-                      linkClass="btn btn-primary m-1 py-2 px-5 text-sm font-semibold shadow-none md:px-6"
+                      linkClass="btn btn-primary m-1 py-2.5 px-6 text-sm font-semibold"
                     />
                   );
                 })}

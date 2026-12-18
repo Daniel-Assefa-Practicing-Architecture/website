@@ -146,7 +146,8 @@ type Timeline = {
 type Team = {
   name: string;
   occupation: string;
-  image: Image;
+  bio?: string;
+  image?: Image;
   items?: Array<Item>;
   containerClass?: string;
   imageClass?: string;

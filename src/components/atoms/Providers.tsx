@@ -85,7 +85,7 @@ export default function Providers({ children }: { children: ReactNode }) {
     <ThemeContext.Provider value={value}>
       <div
         suppressHydrationWarning
-        className="min-h-screen bg-white text-gray-900 transition-colors duration-200 dark:bg-slate-900 dark:text-slate-100"
+        className="min-h-screen bg-paper text-ink transition-colors duration-200 dark:bg-slate-950 dark:text-stone-200"
       >
         {children}
       </div>

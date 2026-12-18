@@ -21,7 +21,6 @@ export function getHeroContact(locale = 'en'): HeroProps {
       'Daniel Assefa Building Consultant is based near Bole Michael Church in Addis Ababa, Ethiopia. Reach us by phone or email to begin a project conversation.',
       amCopy.contactHeroSubtitle,
     ),
-    tagline: pick(locale, 'Contact', amCopy.contactTag),
   };
 }
 

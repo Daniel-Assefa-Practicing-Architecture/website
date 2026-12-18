@@ -1,41 +1,30 @@
 import { HeadlineProps } from '~/shared/types';
 import { twMerge } from 'tailwind-merge';
 
-const Headline = ({ header, containerClass, titleClass, subtitleClass, taglineClass }: HeadlineProps) => {
-  const { title, subtitle, tagline, position } = header;
+const Headline = ({ header, containerClass, titleClass, subtitleClass }: HeadlineProps) => {
+  const { title, subtitle, position } = header;
+
+  const alignClass =
+    position === 'left' ? 'text-left ml-0' : position === 'right' ? 'text-right mr-0' : 'text-center';
 
   return (
     <div className="mb-4">
-      {(title || subtitle || tagline) && (
-        <div
-          className={twMerge(
-            `mb-6 mx-auto md:mb-12 ${
-              position === 'left' ? 'text-left ml-0' : position === 'right' ? 'text-right mr-0' : 'text-center'
-            }`,
-            containerClass,
-          )}
-        >
-          {tagline && (
-            <p
+      {(title || subtitle) && (
+        <div className={twMerge('mx-auto mb-10 md:mb-14', alignClass, containerClass)}>
+          {title && (
+            <h2
               className={twMerge(
-                'text-base font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-200',
-                taglineClass,
+                'font-heading text-balance font-normal leading-[1.05] tracking-[-0.03em] text-ink dark:text-cream',
+                titleClass,
               )}
             >
-              {tagline}
-            </p>
-          )}
-          {title && (
-            <h2 className={twMerge(`font-heading mb-4 font-bold tracking-tight text-gray-900 dark:text-slate-50`, titleClass)}>
               {title}
             </h2>
           )}
           {subtitle && (
             <p
               className={twMerge(
-                `mx-auto mt-4 max-w-3xl text-xl text-gray-600 dark:text-slate-400 ${
-                  position === 'left' ? 'text-left ml-0' : position === 'right' ? 'text-right mr-0' : 'text-center'
-                }`,
+                `mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-stone-600 md:text-xl dark:text-stone-400 ${alignClass}`,
                 subtitleClass,
               )}
             >

@@ -69,7 +69,6 @@ export function getFaqsServices(locale = 'en'): FAQsProps {
     hasBackground: false,
     header: {
       title: pick(locale, 'Questions about services', amCopy.faqsTitle),
-      tagline: pick(locale, 'FAQs', amCopy.faqsTag),
     },
     items: [
       {

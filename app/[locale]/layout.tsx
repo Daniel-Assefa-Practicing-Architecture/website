@@ -28,13 +28,13 @@ export function generateStaticParams() {
 /** Keep chrome shape visible while locale messages stream in. */
 function ChromeFallback() {
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900">
+    <div className="min-h-screen bg-paper dark:bg-slate-950">
       <div
-        className="sticky top-0 z-40 h-[4.75rem] border-b border-gray-200 bg-white/90 dark:border-slate-700 dark:bg-slate-900/90"
+        className="sticky top-0 z-40 h-20 border-b border-ink/10 bg-paper/90 dark:border-white/10 dark:bg-slate-950/90"
         aria-hidden
       />
       <main id="main-content" className="min-h-[50vh]" />
-      <div className="h-36 border-t border-gray-200 dark:border-slate-700" aria-hidden />
+      <div className="h-36 border-t border-ink/10 bg-primary-900 dark:border-white/10 dark:bg-slate-900" aria-hidden />
     </div>
   );
 }

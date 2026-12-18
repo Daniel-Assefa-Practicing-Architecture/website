@@ -1,7 +1,7 @@
 import '~/assets/styles/base.css';
 
 import { Metadata } from 'next';
-import { Fraunces, Source_Sans_3 } from 'next/font/google';
+import { Source_Sans_3, Spectral } from 'next/font/google';
 import Script from 'next/script';
 
 import { THEME_STORAGE_KEY } from '~/constants/theme';
@@ -13,9 +13,10 @@ function themeBootstrapScript(storageKey: string) {
   return `!function(){try{var k=${JSON.stringify(storageKey)},v=localStorage.getItem(k),d=v==="dark"||(v!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",d);}catch(e){}}();`;
 }
 
-const fraunces = Fraunces({
+const spectral = Spectral({
   subsets: ['latin', 'latin-ext'],
-  variable: '--font-fraunces',
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-spectral',
   display: 'swap',
 });
 
@@ -32,8 +33,12 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang={defaultLocale} suppressHydrationWarning>
-      <body className={`antialiased ${fraunces.variable} ${sourceSans.variable} font-sans`} suppressHydrationWarning>
+    <html
+      lang={defaultLocale}
+      suppressHydrationWarning
+      className={`${spectral.variable} ${sourceSans.variable}`}
+    >
+      <body className="font-sans antialiased" suppressHydrationWarning>
         <Script
           id="theme-bootstrap"
           strategy="beforeInteractive"

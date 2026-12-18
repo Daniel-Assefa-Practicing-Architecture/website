@@ -67,7 +67,7 @@ const Form = ({
           {inputs &&
             inputs.map(({ type, label, name, autocomplete, placeholder }, index) => (
               <div key={`item-input-${index}`} className="mx-0 mb-1 sm:mb-4">
-                <label htmlFor={name} className="pb-1 text-xs uppercase tracking-wider">
+                <label htmlFor={name} className="pb-1 text-sm font-medium text-stone-700 dark:text-stone-300">
                   {label}
                 </label>
                 <input
@@ -78,7 +78,7 @@ const Form = ({
                   value={inputValues[index]}
                   onChange={changeInputValueHandler}
                   placeholder={placeholder}
-                  className="mb-2 w-full rounded-md border border-gray-400 py-2 pl-2 pr-4 shadow-md dark:text-gray-300 sm:mb-0"
+                  className="mb-2 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-ink transition focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-terracotta/30 dark:border-white/15 dark:bg-slate-900 dark:text-stone-200 sm:mb-0"
                 />
               </div>
             ))}
@@ -86,7 +86,7 @@ const Form = ({
         {/* Radio buttons */}
         {radioBtns && (
           <div className="mx-0 mb-1 sm:mb-3">
-            <span className="pb-1 text-xs uppercase tracking-wider">{radioBtns?.label}</span>
+            <span className="pb-1 text-sm font-medium text-stone-700 dark:text-stone-300">{radioBtns?.label}</span>
             <div className="flex flex-wrap">
               {radioBtns.radios.map(({ label }, index) => (
                 <div key={`radio-btn-${index}`} className="mr-4 items-baseline">
@@ -110,7 +110,7 @@ const Form = ({
         {/* Textarea */}
         {textarea && (
           <div className={`mx-0 mb-1 sm:mb-4`}>
-            <label htmlFor={textarea.name} className="pb-1 text-xs uppercase tracking-wider">
+            <label htmlFor={textarea.name} className="pb-1 text-sm font-medium text-stone-700 dark:text-stone-300">
               {textarea.label}
             </label>
             <textarea
@@ -121,7 +121,7 @@ const Form = ({
               value={textareaValues}
               onChange={(e) => changeTextareaHandler(e)}
               placeholder={textarea.placeholder}
-              className="mb-2 w-full rounded-md border border-gray-400 py-2 pl-2 pr-4 shadow-md dark:text-gray-300 sm:mb-0"
+              className="mb-2 w-full rounded-xl border border-ink/15 bg-white px-3.5 py-2.5 text-ink transition focus:border-primary-700 focus:outline-none focus:ring-2 focus:ring-terracotta/30 dark:border-white/15 dark:bg-slate-900 dark:text-stone-200 sm:mb-0"
             />
           </div>
         )}

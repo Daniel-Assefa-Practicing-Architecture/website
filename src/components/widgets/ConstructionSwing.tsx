@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 
 const LOGO_MARKUP = `
 	<g id="practice-logo">
-		<text x="403.7" y="248" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" fill="#231F20">Daniel Assefa</text>
-		<text x="403.7" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5" fill="#D36866">BUILDING CONSULTANT</text>
+		<text x="403.7" y="248" text-anchor="middle" font-family="Spectral, Georgia, 'Times New Roman', serif" font-size="38" font-weight="500" fill="#100C0D">Daniel Assefa</text>
+		<text x="403.7" y="286" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="600" letter-spacing="3.5" fill="#CC8B65">BUILDING CONSULTANT</text>
 	</g>`;
 
 const BOARD_CLOSE =

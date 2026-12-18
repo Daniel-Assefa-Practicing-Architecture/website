@@ -13,32 +13,34 @@ async function BlogBody({ params }: { params: Promise<{ locale: string }> }) {
   const posts = (await findLatestPosts({ locale, count: 48 })).reverse();
 
   return (
-    <section className="mx-auto max-w-3xl px-6 py-12 sm:px-6 sm:py-16 lg:py-20">
-      <header>
-        <h1 className="leading-tighter font-heading mb-8 text-center text-4xl font-bold tracking-tighter md:mb-16 md:text-5xl">
+    <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
+      <header className="mb-12 max-w-3xl md:mb-16">
+        <h1 className="font-heading text-balance text-5xl font-normal leading-[1.0] tracking-[-0.035em] text-ink dark:text-cream md:text-6xl lg:text-7xl">
           Blog
         </h1>
       </header>
-      <div className="grid grid-cols-1 gap-6  p-4 md:p-0 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {posts.map(({ slug, title, image }: { slug: string; title: string; image: string }) => (
-          <div key={slug} className="flex flex-col overflow-hidden rounded-xl border border-gray-200 shadow-lg dark:border-slate-700">
-            <Link href={`/${slug}`}>
+          <Link key={slug} href={`/${slug}`} className="group block">
+            <div className="overflow-hidden rounded-[1.5rem] bg-cream dark:bg-slate-800">
               <Image
                 width={650}
-                height={340}
+                height={408}
                 alt={title}
                 src={`${image}`}
-                className={`h-52 w-full ${
+                className={`aspect-[16/10] w-full transition duration-500 group-hover:scale-[1.04] ${
                   image?.endsWith('.svg') || image?.endsWith('.png')
-                    ? 'bg-black object-contain'
+                    ? 'bg-primary-900 object-contain'
                     : 'object-cover'
                 }`}
                 loading="lazy"
                 decoding="async"
               />
-              <h2 className="p-4 font-bold">{title}</h2>
-            </Link>
-          </div>
+            </div>
+            <h2 className="font-heading mt-5 text-2xl font-normal leading-snug tracking-tight text-ink transition-colors group-hover:text-primary-700 dark:text-cream dark:group-hover:text-highlight-300">
+              {title}
+            </h2>
+          </Link>
         ))}
       </div>
     </section>

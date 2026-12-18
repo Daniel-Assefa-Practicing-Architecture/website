@@ -11,10 +11,8 @@ const CTA = ({ callToAction, containerClass, linkClass, iconClass }: LinkOrButto
 
   if (!href || !(text || Icon)) return null;
 
-  const className = twMerge('inline-flex items-center justify-center w-full sm:mb-0', linkClass);
-  const icon = Icon ? (
-    <Icon className={twMerge(`w-5 h-5 ${text ? 'mr-1 rtl:mr-0 rtl:ml-1' : ''}`, iconClass)} />
-  ) : null;
+  const className = twMerge('inline-flex items-center justify-center gap-2 w-full sm:mb-0', linkClass);
+  const icon = Icon ? <Icon className={twMerge('w-5 h-5', iconClass)} /> : null;
 
   return (
     <div className={twMerge('flex w-auto cursor-pointer', containerClass)}>

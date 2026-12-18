@@ -11,7 +11,6 @@ export function getHeroFaqs(locale = 'en'): HeroProps {
       'Clear answers about the practice, our services, and the Addis Ababa studio.',
       amCopy.faqsPageSubtitle,
     ),
-    tagline: pick(locale, 'FAQs', amCopy.faqsTag),
   };
 }
 

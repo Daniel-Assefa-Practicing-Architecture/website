@@ -20,11 +20,11 @@ const ItemGrid = ({
       {items && (
         <div
           className={twMerge(
-            `grid mx-auto gap-8 md:gap-y-12 ${
+            `mx-auto grid gap-8 md:gap-y-12 ${
               (columns || defaultColumns) === 4
-                ? 'lg:grid-cols-4 md:grid-cols-3 sm:grid-cols-2'
+                ? 'sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4'
                 : (columns || defaultColumns) === 3
-                ? 'lg:grid-cols-3 sm:grid-cols-2'
+                ? 'sm:grid-cols-2 lg:grid-cols-3'
                 : (columns || defaultColumns) === 2
                 ? 'sm:grid-cols-2'
                 : 'max-w-4xl'
@@ -34,21 +34,31 @@ const ItemGrid = ({
         >
           {items.map(({ title, description, icon: Icon, callToAction }, index) => (
             <div key={id ? `item-${id}-${index}` : `item-grid-${index}`}>
-              <div className={(twMerge('flex flex-row max-w-md'), panelClass)}>
+              <div className={twMerge('flex max-w-md flex-row', panelClass)}>
                 <div className="flex justify-center">
                   {Icon ? (
-                    <Icon className={twMerge('w-6 h-6 mr-2 rtl:mr-0 rtl:ml-2', iconClass)} />
+                    <Icon className={twMerge('mr-3 mt-0.5 h-6 w-6 rtl:mr-0 rtl:ml-3', iconClass)} />
                   ) : DefaultIcon ? (
-                    <DefaultIcon className={twMerge('w-6 h-6 mr-2 rtl:mr-0 rtl:ml-2', iconClass)} />
+                    <DefaultIcon className={twMerge('mr-3 mt-0.5 h-6 w-6 rtl:mr-0 rtl:ml-3', iconClass)} />
                   ) : null}
                 </div>
-                <div className="mt-0.5">
+                <div>
                   {title && (
-                    <h3 className={twMerge('text-xl font-bold text-gray-900 dark:text-slate-50', titleClass)}>{title}</h3>
+                    <h3
+                      className={twMerge(
+                        'font-heading text-xl font-medium tracking-tight text-ink dark:text-cream',
+                        titleClass,
+                      )}
+                    >
+                      {title}
+                    </h3>
                   )}
                   {description && (
                     <p
-                      className={twMerge(`text-gray-600 dark:text-slate-400 ${title ? 'mt-3' : ''}`, descriptionClass)}
+                      className={twMerge(
+                        `leading-relaxed text-stone-600 dark:text-stone-400 ${title ? 'mt-2' : ''}`,
+                        descriptionClass,
+                      )}
                     >
                       {description}
                     </p>
@@ -59,7 +69,7 @@ const ItemGrid = ({
                       linkClass={twMerge(
                         `${
                           title || description ? 'mt-3' : ''
-                        } text-primary font-bold text-primary-700 hover:underline dark:text-gray-200 cursor-pointer`,
+                        } text-sm font-semibold text-primary-700 hover:underline dark:text-highlight-300 cursor-pointer`,
                         actionClass,
                       )}
                     />

@@ -14,7 +14,6 @@ type ArchitecturalHeroProps = HeroProps & {
 const ArchitecturalHero = ({
   title,
   subtitle,
-  tagline,
   callToAction,
   callToAction2,
   videoSrc = HERO_VIDEO,
@@ -74,7 +73,7 @@ const ArchitecturalHero = ({
   }, [videoSrc]);
 
   return (
-    <section id="heroOne" className="relative flex min-h-[100svh] items-center overflow-hidden bg-black">
+    <section id="heroOne" className="relative flex min-h-[92svh] items-end overflow-hidden bg-primary-950">
       <video
         ref={videoRef}
         className="absolute inset-0 h-full w-full object-cover"
@@ -85,31 +84,31 @@ const ArchitecturalHero = ({
         preload="none"
         aria-hidden
       />
-      <div className="pointer-events-none absolute inset-0 bg-black/55" aria-hidden />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/40" aria-hidden />
+      <div className="pointer-events-none absolute inset-0 bg-primary-950/70" aria-hidden />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-900/45 to-primary-950/30"
+        aria-hidden
+      />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 md:py-28">
-        <div className="mx-auto max-w-4xl text-center">
-          {tagline && (
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-highlight-400">{tagline}</p>
-          )}
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-10 pt-28 sm:px-6 md:pb-14 lg:px-8">
+        <div className="max-w-5xl">
           {title && (
-            <h1 className="font-heading mt-4 text-4xl font-semibold tracking-tight text-white md:text-5xl lg:text-6xl">
+            <h1 className="font-heading text-balance text-5xl font-normal leading-[0.98] tracking-[-0.035em] text-cream sm:text-6xl md:text-7xl lg:text-[5.4rem]">
               {title}
             </h1>
           )}
-          <div className="mx-auto mt-5 max-w-2xl">
-            {subtitle && <p className="text-lg text-white/85 md:text-xl">{subtitle}</p>}
-            <div className="mt-8 flex max-w-none flex-col flex-nowrap gap-3 px-4 sm:flex-row sm:justify-center">
-              {callToAction && <CTA callToAction={callToAction} linkClass="btn btn-primary" />}
-              {callToAction2 && (
-                <CTA
-                  callToAction={callToAction2}
-                  linkClass="btn border-white/55 bg-transparent text-white hover:border-white hover:bg-white/10"
-                />
-              )}
-            </div>
+          {subtitle && (
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-cream/80 md:text-xl">{subtitle}</p>
+          )}
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            {callToAction && <CTA callToAction={callToAction} linkClass="btn btn-light" />}
+            {callToAction2 && <CTA callToAction={callToAction2} linkClass="btn btn-outline-light" />}
           </div>
+        </div>
+
+        <div className="mt-12 flex flex-col gap-2 border-t border-cream/20 pt-5 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-cream/65 sm:flex-row sm:items-center sm:justify-between">
+          <span>Addis Ababa, Ethiopia</span>
+          <span>Architecture · Planning · Construction supervision</span>
         </div>
       </div>
     </section>

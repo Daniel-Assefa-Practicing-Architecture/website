@@ -2,47 +2,49 @@ import Image from 'next/image';
 import { HeroProps } from '~/shared/types';
 import CTA from '../common/CTA';
 
-const Hero = ({ title, subtitle, tagline, callToAction, callToAction2, image }: HeroProps) => {
+const Hero = ({ title, subtitle, callToAction, callToAction2, image }: HeroProps) => {
   return (
-    <section id="heroOne">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="py-12 md:py-20">
-          <div className="mx-auto max-w-4xl pb-10 text-center md:pb-16">
-            {tagline && (
-              <p className="text-base font-semibold uppercase tracking-wide text-primary-600 dark:text-primary-200">
-                {tagline}
-              </p>
-            )}
-            {title && (
-              <h1 className="leading-tighter font-heading mb-6 text-4xl font-bold tracking-tighter text-gray-900 dark:text-slate-50 md:text-5xl lg:text-6xl">
-                {title}
-              </h1>
-            )}
-            <div className="mx-auto max-w-3xl">
-              {subtitle && <p className="mb-6 text-xl font-normal text-gray-600 dark:text-slate-400">{subtitle}</p>}
-              <div className="flex max-w-none flex-col flex-nowrap gap-4 px-4 sm:flex-row sm:justify-center">
-                {callToAction && <CTA callToAction={callToAction} linkClass="btn btn-primary" />}
-                {callToAction2 && <CTA callToAction={callToAction2} linkClass="btn" />}
-              </div>
-            </div>
-          </div>
-          {image && (
-            <div className="relative mx-auto max-w-md md:max-w-lg">
-              <Image
-                className="mx-auto h-auto w-full rounded-md bg-gray-400 object-cover dark:bg-slate-700"
-                src={image.src}
-                alt={image.alt}
-                width={640}
-                height={400}
-                sizes="(max-width: 768px) 28rem, 32rem"
-                style={{ width: '100%', height: 'auto' }}
-                loading="eager"
-                {...(typeof image.src === 'object' ? { placeholder: 'blur' as const } : {})}
-                priority
-              />
+    <section id="heroOne" className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 -top-32 h-[26rem] w-[26rem] rounded-full bg-highlight-500/10 blur-3xl"
+      />
+      <div className="relative mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 md:pb-20 md:pt-24 lg:px-8">
+        <div className="max-w-4xl">
+          {title && (
+            <h1 className="font-heading max-w-4xl text-balance text-5xl font-normal leading-[1.0] tracking-[-0.035em] text-ink dark:text-cream sm:text-6xl lg:text-7xl">
+              {title}
+            </h1>
+          )}
+          {subtitle && (
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400 md:text-xl">
+              {subtitle}
+            </p>
+          )}
+          {(callToAction || callToAction2) && (
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              {callToAction && <CTA callToAction={callToAction} linkClass="btn btn-primary" />}
+              {callToAction2 && <CTA callToAction={callToAction2} linkClass="btn" />}
             </div>
           )}
         </div>
+
+        {image && (
+          <div className="relative mx-auto mt-14 max-w-5xl overflow-hidden rounded-[2rem] bg-cream dark:bg-slate-800">
+            <Image
+              className="h-auto max-h-[30rem] w-full object-cover"
+              src={image.src}
+              alt={image.alt}
+              width={1280}
+              height={720}
+              sizes="(max-width: 768px) 100vw, 64rem"
+              style={{ width: '100%', height: 'auto' }}
+              loading="eager"
+              {...(typeof image.src === 'object' ? { placeholder: 'blur' as const } : {})}
+              priority
+            />
+          </div>
+        )}
       </div>
     </section>
   );

@@ -2,74 +2,101 @@ import { CallToActionType, PricingProps } from '~/shared/types';
 import CTA from '../common/CTA';
 import Headline from '../common/Headline';
 import WidgetWrapper from '../common/WidgetWrapper';
-import ItemGrid from '../common/ItemGrid';
 import { IconCheck } from '@tabler/icons-react';
 
 const Pricing = ({ header, prices, id, hasBackground = false }: PricingProps) => (
-  <WidgetWrapper id={id ? id : ''} hasBackground={hasBackground} containerClass="">
-    {header && <Headline header={header} containerClass="max-w-5xl" titleClass="text-2xl sm:text-3xl" />}
-    <div className="flex items-stretch justify-center">
-      <div className="grid grid-cols-3 gap-3 dark:text-white sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3">
-        {prices &&
-          prices.map(
-            ({ title, subtitle, price, period, items, callToAction, hasRibbon = false, ribbonTitle }, index) => (
-              <div
-                className="col-span-3 mx-auto flex w-full sm:col-span-1 md:col-span-1 lg:col-span-1 xl:col-span-1"
-                key={`pricing-${index}`}
-              >
-                {price && period && (
-                  <div className="card max-w-sm flex flex-col justify-between text-center">
-                    {hasRibbon && ribbonTitle && (
-                      <div className="absolute right-[-5px] rtl:right-auto rtl:left-[-5px] top-[-5px] z-[1] h-[100px] w-[100px] overflow-hidden text-right">
-                        <span className="absolute top-[19px] right-[-21px] rtl:right-auto rtl:left-[-21px] block w-full rotate-45 rtl:-rotate-45 bg-green-700 text-center text-[10px] font-bold uppercase leading-5 text-white shadow-[0_3px_10px_-5px_rgba(0,0,0,0.3)] before:absolute before:left-0 before:top-full before:z-[-1] before:border-[3px] before:border-r-transparent before:border-b-transparent before:border-l-green-800 before:border-t-green-800 before:content-[''] after:absolute after:right-0 after:top-full after:z-[-1] after:border-[3px] after:border-l-transparent after:border-b-transparent after:border-r-green-800 after:border-t-green-800 after:content-['']">
-                          {ribbonTitle}
-                        </span>
-                      </div>
-                    )}
-                    <div className="px-2 py-0">
-                      {title && (
-                        <h3 className="mb-2 text-center text-xl font-semibold uppercase leading-6 tracking-wider text-gray-900 dark:text-slate-50">
-                          {title}
-                        </h3>
-                      )}
-                      {subtitle && (
-                        <p className="font-light sm:text-lg text-gray-600 dark:text-slate-400">{subtitle}</p>
-                      )}
-                      <div className="my-8">
-                        <div className="flex items-center justify-center text-center mb-1">
-                          <span className="text-5xl">$</span>
-                          <span className="text-6xl font-extrabold">{price}</span>
-                        </div>
-                        <span className="text-base leading-6 lowercase text-gray-600 dark:text-slate-400">
-                          {period}
-                        </span>
-                      </div>
-                      {items && (
-                        <div className="my-8 md:my-10 space-y-2 text-left">
-                          <ItemGrid
-                            id={id}
-                            items={items}
-                            columns={1}
-                            defaultIcon={IconCheck}
-                            containerClass="gap-2 md:gap-y-2"
-                            panelClass="flex items-start"
-                            iconClass="w-4 h-4 mt-1.5 mr-3 rtl:mr-0 rtl:ml-3 flex items-center justify-center rounded-full border-2 border-primary-600 bg-primary-600 text-white dark:text-slate-200"
-                          />
-                        </div>
-                      )}
-                    </div>
-                    {callToAction && (
-                      <CTA
-                        callToAction={callToAction as CallToActionType}
-                        linkClass={`btn ${hasRibbon ? 'btn-primary' : ''}`}
-                      />
-                    )}
-                  </div>
+  <WidgetWrapper id={id ? id : ''} hasBackground={hasBackground} containerClass="max-w-7xl">
+    {header && (
+      <Headline
+        header={header}
+        containerClass="max-w-3xl"
+        titleClass="text-3xl sm:text-4xl lg:text-5xl"
+      />
+    )}
+    <div className="grid gap-6 md:grid-cols-3">
+      {prices &&
+        prices.map(
+          ({ title, subtitle, price, period, items, callToAction, hasRibbon = false, ribbonTitle }, index) => (
+            <div
+              key={`pricing-${index}`}
+              className={`relative flex flex-col rounded-[2rem] border p-7 md:p-8 ${
+                hasRibbon
+                  ? 'border-primary-700 bg-primary-900 text-cream shadow-[0_30px_60px_-40px_rgba(1,51,40,0.8)] dark:border-primary-500 dark:bg-slate-900'
+                  : 'border-ink/10 bg-white text-ink dark:border-white/10 dark:bg-slate-900'
+              }`}
+            >
+              {hasRibbon && ribbonTitle && (
+                <span className="ribbon absolute right-6 top-6">{ribbonTitle}</span>
+              )}
+
+              <div className={hasRibbon ? 'pr-28' : ''}>
+                {title && (
+                  <h3
+                    className={`font-heading text-2xl font-normal leading-tight tracking-tight ${
+                      hasRibbon ? 'text-cream' : 'text-ink dark:text-cream'
+                    }`}
+                  >
+                    {title}
+                  </h3>
+                )}
+                {subtitle && (
+                  <p className={`mt-2 text-sm leading-relaxed ${hasRibbon ? 'text-cream/70' : 'text-stone-600 dark:text-stone-400'}`}>
+                    {subtitle}
+                  </p>
                 )}
               </div>
-            ),
-          )}
-      </div>
+
+              <div
+                className={`my-8 border-y py-6 ${
+                  hasRibbon ? 'border-cream/20' : 'border-ink/10 dark:border-white/10'
+                }`}
+              >
+                <div className="flex items-baseline gap-2">
+                  <span
+                    className={`font-heading text-4xl font-normal tracking-tight ${
+                      hasRibbon ? 'text-cream' : 'text-ink dark:text-cream'
+                    }`}
+                  >
+                    {price === 0 ? 'Free' : `$${price}`}
+                  </span>
+                  {period && (
+                    <span className={`text-sm ${hasRibbon ? 'text-cream/65' : 'text-stone-500'}`}>{period}</span>
+                  )}
+                </div>
+              </div>
+
+              {items && (
+                <ul className="mb-8 flex-1 space-y-3.5">
+                  {items.map(({ description }, itemIndex) => (
+                    <li key={`pricing-item-${itemIndex}`} className="flex items-start gap-3">
+                      <span
+                        className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
+                          hasRibbon ? 'bg-highlight-500 text-ink' : 'bg-primary-700 text-cream'
+                        }`}
+                      >
+                        <IconCheck className="h-3.5 w-3.5" stroke={2.5} />
+                      </span>
+                      <span
+                        className={`text-sm leading-relaxed ${
+                          hasRibbon ? 'text-cream/85' : 'text-stone-700 dark:text-stone-300'
+                        }`}
+                      >
+                        {description}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {callToAction && (
+                <CTA
+                  callToAction={callToAction as CallToActionType}
+                  linkClass={`btn w-full ${hasRibbon ? 'btn-light' : ''}`}
+                />
+              )}
+            </div>
+          ),
+        )}
     </div>
   </WidgetWrapper>
 );

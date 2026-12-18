@@ -1,10 +1,8 @@
 import Image from 'next/image';
-import { IconCheck } from '@tabler/icons-react';
 
 import { ContentProps } from '~/shared/types';
 import Headline from '../common/Headline';
 import WidgetWrapper from '../common/WidgetWrapper';
-import ItemGrid from '../common/ItemGrid';
 import ConstructionSwing from './ConstructionSwing';
 
 const Content = ({
@@ -24,44 +22,83 @@ const Content = ({
     <WidgetWrapper
       id={id ? id : ''}
       hasBackground={hasBackground}
-      containerClass={`${isAfterContent ? 'py-0 md:py-0 lg:py-0 pb-12 md:pb-16 lg:pb-20' : ''}`}
+      containerClass={`${isAfterContent ? 'pt-0 md:pt-0 lg:pt-0 pb-16 md:pb-24 lg:pb-28' : ''}`}
     >
-      {header && <Headline header={header} titleClass="text-3xl sm:text-5xl" />}
-      <div className="mx-auto max-w-7xl">
-        <div className={`${hasMedia ? `md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:items-center md:gap-12 lg:gap-16` : ''}`}>
-          <div className={`self-center ${hasMedia ? 'md:basis-1/2' : 'max-w-3xl'}`}>
-            {content && <div className="mb-8 lg:mb-12 text-lg text-gray-600 dark:text-slate-400">{content}</div>}
-            <ItemGrid
-              items={items}
-              columns={1}
-              defaultIcon={IconCheck}
-              containerClass="gap-4 md:gap-y-6"
-              panelClass="flex max-w-full"
-              titleClass="text-lg font-medium leading-6 text-gray-900 dark:text-white mt-1 mb-2"
-              descriptionClass="mt-1 text-gray-600 dark:text-slate-400"
-              iconClass="flex-shrink-0 w-7 h-7 flex items-center justify-center rounded-full bg-primary-900 text-gray-50 mr-4 rtl:mr-0 rtl:ml-4 mt-1 p-1"
-            />
+      {header && (
+        <div className={`${hasMedia ? 'max-w-3xl' : 'max-w-4xl'}`}>
+          <Headline
+            header={{ ...header, position: 'left' }}
+            containerClass="mb-0"
+            titleClass="text-3xl sm:text-4xl lg:text-5xl"
+          />
+        </div>
+      )}
+      <div className="mx-auto mt-10 max-w-7xl md:mt-14">
+        <div
+          className={`${
+            hasMedia
+              ? `md:flex ${isReversed ? 'md:flex-row-reverse' : ''} md:items-center md:gap-12 lg:gap-20`
+              : ''
+          }`}
+        >
+          <div className={`self-center ${hasMedia ? 'md:basis-1/2' : 'max-w-4xl'}`}>
+            {content && (
+              <div className="mb-9 text-lg leading-relaxed text-stone-600 dark:text-stone-400 md:text-xl">
+                {content}
+              </div>
+            )}
+
+            {items && items.length > 0 && (
+              <div
+                className={`grid gap-x-8 gap-y-6 ${
+                  showConstruction ? 'sm:grid-cols-2' : items.length > 1 ? 'sm:grid-cols-3' : 'grid-cols-1'
+                }`}
+              >
+                {items.map(({ title, description }, index) => (
+                  <div
+                    key={`content-item-${index}`}
+                    className="border-t border-ink/15 pt-4 dark:border-cream/15"
+                  >
+                    {title && (
+                      <h3
+                        className={`font-heading font-normal tracking-[-0.02em] text-ink dark:text-cream ${
+                          showConstruction ? 'text-lg' : 'text-2xl leading-tight'
+                        }`}
+                      >
+                        {title}
+                      </h3>
+                    )}
+                    {description && (
+                      <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                        {description}
+                      </p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
+
           {hasMedia && (
             <div className="mt-10 md:mt-0 md:basis-1/2" aria-hidden={showConstruction ? undefined : true}>
               {showConstruction ? (
-                <div className="construction-swing--inline mx-auto max-w-xl">
+                <div className="construction-swing--inline mx-auto flex max-w-xl items-center justify-center rounded-[2rem] bg-cream/60 p-6 dark:bg-slate-900 md:p-8">
                   <ConstructionSwing />
                 </div>
               ) : (
                 image && (
-                  <div className="relative m-auto max-w-4xl">
+                  <div className="relative mx-auto max-w-2xl overflow-hidden rounded-[2rem] bg-cream dark:bg-slate-800">
                     <Image
-                      className="mx-auto w-full rounded-lg shadow-lg bg-gray-400 dark:bg-slate-700"
+                      className="h-[20rem] w-full object-cover sm:h-[24rem] md:h-[28rem]"
                       src={image.src}
                       width={828}
                       height={828}
                       alt={image.alt}
-                      sizes="(max-width: 768px) 100vw, 432px"
+                      sizes="(max-width: 768px) 100vw, 36rem"
                       loading="lazy"
                       decoding="async"
                       {...(typeof image.src === 'object' ? { placeholder: 'blur' as const } : {})}
-                      quality={50}
+                      quality={70}
                     />
                   </div>
                 )

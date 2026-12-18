@@ -22,7 +22,7 @@ function PracticeBoard({ id, header, items, hasBackground = false, bare = false 
         {header && (
           <Headline
             header={{ ...header, position: 'left' }}
-            containerClass="practice-board__headline mb-0 max-w-2xl"
+            containerClass="practice-board__headline mb-0 max-w-3xl"
             titleClass="text-3xl md:text-4xl lg:text-5xl"
             subtitleClass="text-base md:text-lg"
           />
@@ -39,13 +39,13 @@ function PracticeBoard({ id, header, items, hasBackground = false, bare = false 
                 {String(index + 1).padStart(2, '0')}
               </span>
               <div className="practice-board__body">
-                {title && <h3 className="practice-board__title font-heading">{title}</h3>}
+                {title && <h3 className="practice-board__title">{title}</h3>}
                 {description && <p className="practice-board__copy">{description}</p>}
                 {callToAction && (
                   <div className="practice-board__cta">
                     <CTA
                       callToAction={callToAction}
-                      linkClass="text-sm font-semibold text-primary-800 underline-offset-4 hover:underline dark:text-primary-300"
+                      linkClass="text-sm font-semibold text-primary-700 underline-offset-4 hover:underline dark:text-highlight-300"
                     />
                   </div>
                 )}
@@ -59,14 +59,14 @@ function PracticeBoard({ id, header, items, hasBackground = false, bare = false 
 
   if (bare) {
     return (
-      <section className="relative mx-auto py-12 md:py-16 lg:py-20" id={id || 'features2'}>
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6">{content}</div>
+      <section className="relative mx-auto py-16 md:py-24" id={id || 'features2'}>
+        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">{content}</div>
       </section>
     );
   }
 
   return (
-    <WidgetWrapper id={id ? id : ''} hasBackground={hasBackground} containerClass="scroll-mt-16 max-w-6xl">
+    <WidgetWrapper id={id ? id : ''} hasBackground={hasBackground} containerClass="scroll-mt-24 max-w-6xl">
       {content}
     </WidgetWrapper>
   );

@@ -17,44 +17,46 @@ const EthiopiaMap = ({
   title = 'Studio location',
   subtitle = 'Near Bole Michael Church, in front of the ring road, Addis Ababa, Ethiopia',
   addressLines = ['Near Bole Michael Church, in front of the ring road', 'Addis Ababa, Ethiopia'],
-  visitLabel = 'Visit',
   mapTitle = 'Map of the studio near Bole Michael Church',
   mapEmbedUrl = STUDIO_MAP_EMBED,
   mapLinkUrl = STUDIO_MAP_LINK,
 }: EthiopiaMapProps) => {
   return (
-    <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
-      <div className="mb-8 max-w-2xl">
-        <p className="text-sm font-semibold uppercase tracking-[0.2em] text-accent-600 dark:text-accent-400">
-          {visitLabel}
-        </p>
-        <h2 className="font-heading mt-2 text-3xl font-semibold text-ink dark:text-white sm:text-4xl">{title}</h2>
-        <p className="mt-3 text-lg text-stone-600 dark:text-slate-400">{subtitle}</p>
-        <ul className="mt-4 space-y-1 text-stone-700 dark:text-slate-300">
-          {addressLines.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
+    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+        <div className="max-w-xl lg:col-span-4">
+          <h2 className="font-heading text-balance text-3xl font-normal leading-[1.05] tracking-[-0.03em] text-ink dark:text-cream sm:text-4xl lg:text-5xl">
+            {title}
+          </h2>
+          <p className="mt-5 text-lg leading-relaxed text-stone-600 dark:text-stone-400">{subtitle}</p>
+          <ul className="mt-6 space-y-2 text-stone-700 dark:text-stone-300">
+            {addressLines.map((line) => (
+              <li key={line} className="border-t border-ink/10 pt-2 text-sm dark:border-cream/10">
+                {line}
+              </li>
+            ))}
+          </ul>
+          <a
+            href={mapLinkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center text-sm font-semibold text-primary-700 underline decoration-terracotta decoration-2 underline-offset-4 transition-colors hover:text-highlight-700 dark:text-highlight-300"
+          >
+            Open larger map
+          </a>
+        </div>
+        <div className="lg:col-span-8">
+          <div className="overflow-hidden rounded-[2rem] border border-ink/10 bg-cream dark:border-white/10 dark:bg-slate-800">
+            <iframe
+              title={mapTitle}
+              src={mapEmbedUrl}
+              className="h-[min(70vh,34rem)] w-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
       </div>
-      <div className="overflow-hidden border border-stone-200 bg-stone-100 shadow-sm dark:border-slate-700 dark:bg-slate-800">
-        <iframe
-          title={mapTitle}
-          src={mapEmbedUrl}
-          className="h-[min(70vh,32rem)] w-full border-0"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-        />
-      </div>
-      <p className="mt-3 text-sm text-stone-500 dark:text-slate-500">
-        <a
-          href={mapLinkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline decoration-accent-500/50 underline-offset-2 hover:text-accent-700"
-        >
-          Open larger map
-        </a>
-      </p>
     </section>
   );
 };

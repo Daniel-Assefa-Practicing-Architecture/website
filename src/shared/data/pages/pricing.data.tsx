@@ -11,7 +11,6 @@ export function getHeroPricing(locale = 'en'): HeroProps {
       'Clear engagement paths for design, supervision, and estimation from our Addis Ababa studio.',
       'ከአዲስ አበባ ስቱዲዮአችን ለንድፍ፣ ለክትትል እና ለግምት ግልጽ የሥራ መንገዶች።',
     ),
-    tagline: pick(locale, 'Consultation', 'ምክክር'),
   };
 }
 

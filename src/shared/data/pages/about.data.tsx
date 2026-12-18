@@ -5,6 +5,7 @@ import {
   HeroProps,
   StatsProps,
   StepsProps,
+  TeamProps,
 } from '~/shared/types';
 import {
   IconClock,
@@ -36,7 +37,6 @@ export function getHero2About(locale = 'en'): HeroProps {
       'A design and construction practice creating sustainable, functional, and beautiful spaces for communities across Ethiopia.',
       amCopy.aboutPageSubtitle,
     ),
-    tagline: pick(locale, 'About the practice', amCopy.aboutPageTag),
     callToAction: {
       text: pick(locale, 'View portfolio', amCopy.viewPortfolio),
       href: '/portfolio',
@@ -57,7 +57,7 @@ export function getStatsAbout(locale = 'en'): StatsProps {
     id: 'stats-on-about',
     hasBackground: true,
     items: [
-      { title: 10, description: pick(locale, 'Years of practice', amCopy.yearsPractice) },
+      { title: 18, description: pick(locale, 'Years of practice', amCopy.yearsPractice) },
       { title: 110, description: pick(locale, 'Projects', amCopy.projects) },
       { title: 50, description: pick(locale, 'Clients', amCopy.clients) },
       { title: 4, description: pick(locale, 'Church renovations', amCopy.churchRenovations) },
@@ -76,7 +76,6 @@ export function getFeaturesFourAbout(locale = 'en'): FeaturesProps {
         'Architecture should inspire, protect, and connect people to their surroundings while respecting the natural world. That philosophy drives every decision, from first concept to final construction across Ethiopia.',
         amCopy.missionSubtitle,
       ),
-      tagline: pick(locale, 'Mission', amCopy.missionTag),
     },
   };
 }
@@ -132,7 +131,6 @@ export function getStepsAbout(locale = 'en'): StepsProps {
         'Trained at Addis Ababa University, then practiced in public planning, real estate, and an independent consultancy delivering churches, campuses, hospitals, and civic buildings across Ethiopia.',
         amCopy.stepsSubtitle,
       ),
-      tagline: pick(locale, 'Journey', amCopy.stepsTag),
     },
     items: [
       {
@@ -157,7 +155,7 @@ export function getStepsAbout(locale = 'en'): StepsProps {
       },
       {
         title: pick(locale, 'Independent practice', 'ገለልተኛ ልምድ'),
-        description: pick(locale, 'Senior Architect and Manager, Daniel Assefa Building Consultant PLC, 1998-2024, based in Addis Ababa.', amCopy.step5Desc),
+        description: pick(locale, 'Senior Architect and Manager, Daniel Assefa Building Consultant PLC, 2008–present, based in Addis Ababa.', amCopy.step5Desc),
         icon: IconNumber5,
       },
     ],
@@ -175,7 +173,6 @@ export function getFeaturesAbout(locale = 'en'): FeaturesProps {
         'Design, supervision, and administration for buildings that serve Ethiopian communities.',
         'ለኢትዮጵያ ማኅበረሰቦች የሚያገለግሉ ሕንፃዎች ንድፍ፣ ክትትል እና አስተዳደር።',
       ),
-      tagline: pick(locale, 'Practice', amCopy.featuresTag),
     },
     columns: 3,
     items: [
@@ -201,7 +198,6 @@ export function getFaqsAbout(locale = 'en'): FAQsProps {
     hasBackground: false,
     header: {
       title: pick(locale, 'Questions clients usually ask', amCopy.faqsTitle),
-      tagline: pick(locale, 'FAQs', amCopy.faqsTag),
     },
     items: [
       { title: pick(locale, 'Where is the studio?', amCopy.faqWhere), description: pick(locale, 'Daniel Assefa Building Consultant is near Bole Michael Church, in front of the ring road in Addis Ababa, Ethiopia, and works on projects across the country.', amCopy.faqWhereAns) },
@@ -219,7 +215,6 @@ export function getContactAbout(locale = 'en'): ContactProps {
     header: {
       title: pick(locale, 'Visit the practice', amCopy.contactTitle),
       subtitle: pick(locale, 'Near Bole Michael Church, Addis Ababa, open to new commissions.', amCopy.contactSubtitle),
-      tagline: pick(locale, 'Contact', amCopy.contactTag),
     },
     content: pick(locale, 'Find the studio on the map, or reach us directly by phone or email.', amCopy.contactLead),
     items: [
@@ -229,6 +224,59 @@ export function getContactAbout(locale = 'en'): ContactProps {
     ],
     mapEmbedUrl: ADDIS_MAP,
     mapTitle: pick(locale, 'Studio near Bole Michael Church', amCopy.mapTitle),
+  };
+}
+
+export function getTeamAbout(locale = 'en'): TeamProps {
+  return {
+    id: 'team-on-about',
+    hasBackground: false,
+    header: {
+      title: pick(locale, 'The people behind the practice', 'በልምዱ ጀርባ ያሉ ሰዎች'),
+      subtitle: pick(
+        locale,
+        'A small studio of architects, supervisors, and designers working together across Ethiopia.',
+        'በኢትዮጵያ በጋራ የሚሠሩ ጥቂት አርክቴክቶች፣ ተቆጣጣሪዎች እና ንድፍ አውጪዎች።',
+      ),
+    },
+    teams: [
+      {
+        name: 'Yonas Abate',
+        occupation: pick(locale, 'Associate Architect', 'ተባባሪ አርክቴክት'),
+        bio: pick(
+          locale,
+          'Leads design for residential and community projects.',
+          'የመኖሪያ እና የማኅበረሰብ ፕሮጀክቶች ንድፍ ያመራል።',
+        ),
+      },
+      {
+        name: 'Liya Daniel',
+        occupation: pick(locale, 'Project Architect', 'የፕሮጀክት አርክቴክት'),
+        bio: pick(
+          locale,
+          'Coordinates project documents from concept through handover.',
+          'ከፅንሰ-ሐሳብ እስከ ማስረከብ የፕሮጀክት ሰነዶችን ታስተባብራለች።',
+        ),
+      },
+      {
+        name: 'Samuel Bekele',
+        occupation: pick(locale, 'Construction Supervisor', 'የግንባታ ተቆጣጣሪ'),
+        bio: pick(
+          locale,
+          'Tracks quality, safety, and contract compliance on site.',
+          'በጣቢያ ላይ ጥራት፣ ደህንነት እና የውል ተገዢነትን ይከታተላል።',
+        ),
+      },
+      {
+        name: 'Hana Tesfaye',
+        occupation: pick(locale, 'Interior and Landscape Designer', 'የውስጥ እና የመሬት ገጽታ ንድፍ አውጪ'),
+        bio: pick(
+          locale,
+          'Shapes interiors and landscape settings for each building.',
+          'ለእያንዳንዱ ሕንፃ የውስጥ ክፍሎችን እና የመሬት ገጽታን ታዘጋጃለች።',
+        ),
+      },
+    ],
   };
 }
 
@@ -244,5 +292,5 @@ export const contactAbout = getContactAbout('en');
 
 // Removed placeholder team/testimonials, kept empty exports if stories import them
 export const features3About = { id: 'featuresThree-on-about', hasBackground: false, header: { title: '' }, items: [] };
-export const teamAbout = { id: 'team-on-about', hasBackground: false, header: { title: '' }, teams: [] };
+export const teamAbout = getTeamAbout('en');
 export const testimonials2About = { id: 'testimonialsTwo-on-about', hasBackground: false, header: { title: '' }, testimonials: [] };

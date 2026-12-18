@@ -52,11 +52,10 @@ export function getFeaturesHome(locale = 'en'): FeaturesProps {
     hasBackground: false,
     columns: 3,
     header: {
-      tagline: pick(locale, 'Practice', amCopy.featuresTag),
       title: pick(locale, 'From first sketch to finished building', amCopy.featuresTitle),
       subtitle: pick(
         locale,
-        'More than a decade of architecture, urban design, construction supervision, and property administration across Ethiopia.',
+        'More than 18 years of architecture, urban design, construction supervision, and property administration across Ethiopia.',
         amCopy.featuresSubtitle,
       ),
     },
@@ -78,16 +77,15 @@ export function getContentHomeOne(locale = 'en'): ContentProps {
     id: 'contentOne-on-home-one',
     hasBackground: true,
     header: {
-      tagline: pick(locale, 'About the practice', amCopy.aboutTag),
       title: pick(locale, 'Spaces that serve people and place', amCopy.aboutTitle),
     },
     content: pick(
       locale,
-      'Daniel Assefa Building Consultant leads design from first idea to completed building. The studio brings more than ten years of residential, commercial, civic, and sacred work across Ethiopia, with a focus on careful construction, budgeting, and lasting craft.',
+      'Daniel Assefa Building Consultant leads design from first idea to completed building. The studio brings more than 18 years of residential, commercial, civic, and sacred work across Ethiopia, with a focus on careful construction, budgeting, and lasting craft.',
       amCopy.aboutLead,
     ),
     items: [
-      { title: pick(locale, '10+ years of practice', amCopy.statYears), description: pick(locale, 'Design, supervision, and administration.', amCopy.statYearsDesc) },
+      { title: pick(locale, '18+ years of practice', amCopy.statYears), description: pick(locale, 'Design, supervision, and administration.', amCopy.statYearsDesc) },
       { title: pick(locale, '110+ projects', amCopy.statProjects), description: pick(locale, 'Housing, churches, campuses, hospitals, and civic work.', amCopy.statProjectsDesc) },
       { title: pick(locale, '50+ clients', amCopy.statClients), description: pick(locale, 'Congregations, universities, families, and public agencies.', amCopy.statClientsDesc) },
     ],
@@ -122,7 +120,6 @@ export function getStepsHome(locale = 'en'): StepsProps {
     isImageDisplayed: true,
     image: { src: mediaUrl('/images/bole-med.png'), alt: 'Bole Medhanealem Church' },
     header: {
-      tagline: pick(locale, 'Journey', amCopy.stepsTag),
       title: pick(locale, 'Education and practice', amCopy.stepsTitle),
       subtitle: pick(
         locale,
@@ -135,7 +132,7 @@ export function getStepsHome(locale = 'en'): StepsProps {
       { title: pick(locale, 'Project Architect, Ministry of Planning', amCopy.step2), description: pick(locale, '1988-1993. Blueprints, regulations, and multidisciplinary master plans.', amCopy.step2Desc) },
       { title: pick(locale, 'Architect and Property Administrator, Ayat', amCopy.step3), description: pick(locale, '1993-1997. Tenant relations and maintenance for 100+ residential units.', amCopy.step3Desc) },
       { title: pick(locale, 'M.A. Environmental Planning and Landscape Design', amCopy.step4), description: pick(locale, 'Addis Ababa University, 2015.', amCopy.step4Desc) },
-      { title: pick(locale, 'Senior Architect and Manager', amCopy.step5), description: pick(locale, 'Daniel Assefa Building Consultant PLC, 1998-2024. 67 blueprints, four church renovations, and a team of eight junior architects.', amCopy.step5Desc) },
+      { title: pick(locale, 'Senior Architect and Manager', amCopy.step5), description: pick(locale, 'Daniel Assefa Building Consultant PLC, 2008–present. 67 blueprints, four church renovations, and a team of eight junior architects.', amCopy.step5Desc) },
     ],
   };
 }
@@ -145,7 +142,6 @@ export function getFaqs2Home(locale = 'en'): FAQsProps {
     id: 'faqsTwo-on-home',
     hasBackground: false,
     header: {
-      tagline: pick(locale, 'FAQs', amCopy.faqsTag),
       title: pick(locale, 'Questions clients usually ask', amCopy.faqsTitle),
     },
     items: [
@@ -161,7 +157,6 @@ export function getContactHome(locale = 'en'): ContactProps {
   return {
     hasBackground: true,
     header: {
-      tagline: pick(locale, 'Contact', amCopy.contactTag),
       title: pick(locale, 'Visit the practice', amCopy.contactTitle),
       subtitle: pick(locale, 'Near Bole Michael Church, Addis Ababa, open to new commissions.', amCopy.contactSubtitle),
     },
@@ -202,7 +197,6 @@ export function getCertificationsHome(locale = 'en'): FeaturesProps & { callToAc
     id: 'certifications-on-home',
     hasBackground: true,
     header: {
-      tagline: pick(locale, 'Credentials', amCopy.certsTag),
       title: pick(locale, 'Certifications & Recognitions', amCopy.certsTitle),
       subtitle: pick(
         locale,

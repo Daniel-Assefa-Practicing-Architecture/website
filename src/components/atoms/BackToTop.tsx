@@ -21,7 +21,7 @@ const BackToTop = () => {
     <button
       type="button"
       aria-label={t('backToTop')}
-      className="fixed bottom-24 right-4 z-40 rounded-full bg-primary-700 p-3 text-white shadow-lg hover:bg-primary-800 focus:outline-none focus:ring-4 focus:ring-primary-200 md:bottom-8"
+      className="fixed bottom-24 right-4 z-40 rounded-full border border-cream/20 bg-primary-900 p-3 text-cream shadow-xl transition-colors hover:bg-terracotta hover:text-ink focus:outline-none focus:ring-2 focus:ring-terracotta md:bottom-8 md:right-8"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
     >
       <IconArrowUp className="h-5 w-5" />

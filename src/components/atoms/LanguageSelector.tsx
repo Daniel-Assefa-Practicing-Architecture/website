@@ -58,7 +58,7 @@ const LanguageSelector = () => {
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center rounded-lg p-2.5 text-sm text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-700"
+        className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 transition-colors hover:bg-cream/70 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-terracotta dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-highlight-300"
         aria-label="Select Language"
         aria-expanded={isOpen}
       >
@@ -66,14 +66,14 @@ const LanguageSelector = () => {
         <IconChevronDown className={`ml-1 h-3 w-3 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
       </button>
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-36 rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-700 dark:bg-slate-900">
+        <div className="absolute right-0 z-50 mt-2 w-36 overflow-hidden rounded-2xl border border-ink/10 bg-paper p-1.5 shadow-xl dark:border-white/10 dark:bg-slate-900">
           {languages.map((lang) => (
             <button
               type="button"
               key={lang.code}
               onClick={() => handleSelect(lang.code)}
-              className={`block w-full px-4 py-2 text-left text-sm hover:bg-gray-100 dark:hover:bg-gray-700 ${
-                locale === lang.code ? 'bg-gray-50 dark:bg-gray-800' : ''
+              className={`block w-full rounded-xl px-3.5 py-2 text-left text-sm transition-colors hover:bg-cream/70 dark:hover:bg-white/5 ${
+                locale === lang.code ? 'bg-cream/70 font-semibold dark:bg-white/10' : ''
               }`}
             >
               {lang.name}

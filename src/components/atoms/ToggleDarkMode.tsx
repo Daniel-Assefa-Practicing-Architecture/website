@@ -12,7 +12,7 @@ const ToggleDarkMode = () => {
   useEffect(() => setMounted(true), []);
 
   const buttonCls =
-    'inline-block rounded-lg p-2.5 text-sm text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:text-gray-400 dark:hover:bg-gray-700 dark:focus:ring-gray-700 disabled:opacity-40';
+    'inline-flex items-center justify-center rounded-full p-2.5 text-ink/60 transition-colors hover:bg-cream/70 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-terracotta dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-highlight-300 disabled:opacity-40';
 
   if (!mounted) {
     return (

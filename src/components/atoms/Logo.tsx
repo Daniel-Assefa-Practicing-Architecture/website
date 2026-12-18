@@ -15,7 +15,7 @@ const Logo = () => (
         Daniel Assefa
       </span>
       <span className="mt-1 text-[0.72rem] font-medium tracking-wide text-stone-600 dark:text-stone-400">
-        Building Consultant
+        18+ years
       </span>
     </span>
   </span>

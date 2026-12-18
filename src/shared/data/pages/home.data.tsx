@@ -120,7 +120,7 @@ export function getContentHomeTwo(locale = 'en'): ContentProps {
   const featured = getFeaturedProjects(locale);
   return {
     id: 'contentOne-on-home-two',
-    hasBackground: true,
+    hasBackground: false,
     header: {
       title: pick(locale, 'Design philosophy', amCopy.philosophyTitle),
       subtitle: pick(

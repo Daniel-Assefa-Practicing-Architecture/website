@@ -14,7 +14,7 @@ import { CallToActionType } from '~/shared/types';
 import { useTranslations } from 'next-intl';
 
 const navLinkClass =
-  'flex w-full items-center justify-between rounded-full px-3.5 py-3 text-lg font-bold tracking-wide text-ink/85 transition-colors duration-150 hover:bg-stone-100 hover:text-primary-700 dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-highlight-300 xl:w-auto xl:justify-start xl:px-3 xl:py-2 xl:text-[1.05rem]';
+  'flex w-full items-center justify-between rounded-full px-3.5 py-3 text-lg font-medium tracking-wide text-ink/85 transition-colors duration-150 hover:bg-stone-100 hover:text-primary-700 dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-highlight-300 xl:w-auto xl:justify-start xl:px-3 xl:py-2 xl:text-[1.05rem]';
 
 const Header = () => {
   const t = useTranslations();
@@ -90,8 +90,8 @@ const Header = () => {
       } ${isToggleMenuOpen ? 'max-xl:fixed max-xl:inset-0 max-xl:z-50 max-xl:h-svh xl:h-auto' : 'h-auto'}`}
       id="header"
     >
-      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 xl:h-auto xl:flex-row xl:items-center xl:justify-between xl:px-8">
-        <div className="flex w-full items-center justify-between py-4 xl:w-auto xl:py-0">
+      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 xl:h-auto xl:flex-row xl:items-center xl:justify-between xl:px-8 xl:py-3">
+        <div className="flex w-full items-center justify-between py-5 xl:w-auto xl:py-0">
           <Link
             className="flex items-center"
             href="/"

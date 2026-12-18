@@ -17,10 +17,10 @@ const Logo = () => {
         priority
       />
       <span className="flex flex-col leading-none">
-        <span className="font-heading text-xl font-medium tracking-tight text-ink md:text-[1.45rem] dark:text-cream">
+        <span className="font-heading text-xl font-semibold tracking-tight text-ink md:text-[1.55rem] dark:text-cream">
           Daniel Assefa
         </span>
-        <span className="mt-1 text-[0.72rem] font-medium tracking-wide text-stone-600 dark:text-stone-400">
+        <span className="font-heading mt-1 text-[0.82rem] font-bold uppercase leading-none tracking-[0.04em] text-issue-red sm:text-[0.95rem] md:text-[1.02rem] dark:text-[#ff7a6d]">
           {t('years')}
         </span>
       </span>

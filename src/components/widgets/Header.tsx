@@ -14,7 +14,7 @@ import { CallToActionType } from '~/shared/types';
 import { useTranslations } from 'next-intl';
 
 const navLinkClass =
-  'flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-base font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-stone-100 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300 lg:w-auto lg:justify-start lg:px-3 lg:py-2 lg:text-sm';
+  'flex w-full items-center justify-between rounded-full px-3.5 py-3 text-lg font-bold tracking-wide text-ink/85 transition-colors duration-150 hover:bg-stone-100 hover:text-primary-700 dark:text-stone-200 dark:hover:bg-white/5 dark:hover:text-highlight-300 xl:w-auto xl:justify-start xl:px-3 xl:py-2 xl:text-[1.05rem]';
 
 const Header = () => {
   const t = useTranslations();
@@ -65,12 +65,12 @@ const Header = () => {
     if (!isToggleMenuOpen) return;
 
     const previousOverflow = document.body.style.overflow;
-    if (window.matchMedia('(max-width: 1023px)').matches) {
+    if (window.matchMedia('(max-width: 1279px)').matches) {
       document.body.style.overflow = 'hidden';
     }
 
     const closeOnDesktop = () => {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setIsToggleMenuOpen(false);
         setIsDropdownOpen(updatedIsDropdownOpen as boolean[]);
       }
@@ -87,11 +87,11 @@ const Header = () => {
     <header
       className={`top-0 z-40 w-full flex-none border-b border-ink/10 bg-paper/95 backdrop-blur-md transition-all duration-100 ease-in dark:border-white/10 dark:bg-slate-950/95 ${
         isSticky ? 'sticky' : 'relative'
-      } ${isToggleMenuOpen ? 'max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:h-svh lg:h-auto' : 'h-auto'}`}
+      } ${isToggleMenuOpen ? 'max-xl:fixed max-xl:inset-0 max-xl:z-50 max-xl:h-svh xl:h-auto' : 'h-auto'}`}
       id="header"
     >
-      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 lg:h-auto lg:flex-row lg:items-center lg:justify-between lg:px-8">
-        <div className="flex w-full items-center justify-between py-4 lg:w-auto lg:py-0">
+      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 xl:h-auto xl:flex-row xl:items-center xl:justify-between xl:px-8">
+        <div className="flex w-full items-center justify-between py-4 xl:w-auto xl:py-0">
           <Link
             className="flex items-center"
             href="/"
@@ -102,7 +102,7 @@ const Header = () => {
           >
             <Logo />
           </Link>
-          <div className="flex items-center gap-0.5 lg:hidden">
+          <div className="flex items-center gap-0.5 xl:hidden">
             {showLanguageSelector && <LanguageSelector />}
             {showToggleTheme && <ToggleDarkMode />}
             <ToggleMenu handleToggleMenuOnClick={handleToggleMenuOnClick} isToggleMenuOpen={isToggleMenuOpen} />
@@ -110,14 +110,14 @@ const Header = () => {
         </div>
 
         <nav
-          className={`${isToggleMenuOpen ? 'flex' : 'hidden'} min-h-0 w-full flex-1 flex-col overflow-y-auto pb-28 lg:flex lg:w-auto lg:flex-none lg:flex-row lg:items-center lg:overflow-visible lg:pb-0 ${
-            position === 'right' ? 'lg:justify-end' : position === 'left' ? 'lg:justify-start' : 'lg:justify-center'
+          className={`${isToggleMenuOpen ? 'flex' : 'hidden'} min-h-0 w-full flex-1 flex-col overflow-y-auto pb-28 xl:flex xl:w-auto xl:flex-none xl:flex-row xl:items-center xl:overflow-visible xl:pb-0 ${
+            position === 'right' ? 'xl:justify-end' : position === 'left' ? 'xl:justify-start' : 'xl:justify-center'
           } text-ink dark:text-stone-200`}
           aria-label={t('Header.mainNavigation')}
         >
           <ul
             ref={ref}
-            className="flex w-full flex-col gap-1 pt-2 text-lg lg:m-0 lg:flex-row lg:items-center lg:gap-0.5 lg:pt-0 lg:text-base"
+            className="flex w-full flex-col gap-1 pt-2 text-lg xl:m-0 xl:flex-row xl:items-center xl:gap-0.5 xl:pt-0 xl:text-base"
           >
             {links &&
               links.map(({ label, href, icon: Icon, links }, index) => (
@@ -142,7 +142,7 @@ const Header = () => {
                       <ul
                         className={`${
                           isDropdownOpen[index] ? 'mt-1 flex' : 'hidden'
-                        } flex-col gap-0.5 pl-3 lg:absolute lg:left-0 lg:top-full lg:z-[60] lg:mt-2 lg:min-w-[220px] lg:rounded-2xl lg:border lg:border-ink/10 lg:bg-paper lg:p-2 lg:pl-2 lg:shadow-xl lg:dark:border-white/10 lg:dark:bg-slate-900`}
+                        } flex-col gap-0.5 pl-3 xl:absolute xl:left-0 xl:top-full xl:z-[60] xl:mt-2 xl:min-w-[220px] xl:rounded-2xl xl:border xl:border-ink/10 xl:bg-paper xl:p-2 xl:pl-2 xl:shadow-xl xl:dark:border-white/10 xl:dark:bg-slate-900`}
                       >
                         {links.map(({ label: label2, href: href2 }, index2) => (
                           <li key={`item-link-${index2}`}>
@@ -179,10 +179,10 @@ const Header = () => {
         <div
           className={`${
             isToggleMenuOpen ? 'flex' : 'hidden'
-          } fixed inset-x-0 bottom-0 z-50 w-full items-center justify-between border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 lg:static lg:z-auto lg:flex lg:w-auto lg:justify-end lg:border-none lg:bg-transparent lg:p-0`}
+          } fixed inset-x-0 bottom-0 z-50 w-full items-center justify-between border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 xl:static xl:z-auto xl:flex xl:w-auto xl:justify-end xl:border-none xl:bg-transparent xl:p-0`}
         >
-          <div className="flex w-full items-center justify-between lg:w-auto lg:gap-2">
-            <div className="hidden items-center gap-1 lg:flex">
+          <div className="flex w-full items-center justify-between xl:w-auto xl:gap-2">
+            <div className="hidden items-center gap-1 xl:flex">
               {showToggleTheme && <ToggleDarkMode />}
               {showLanguageSelector && <LanguageSelector />}
               {showRssFeed && (
@@ -196,7 +196,7 @@ const Header = () => {
               )}
             </div>
             {actions && actions.length > 0 && (
-              <div className="ml-auto flex w-max flex-wrap justify-end lg:ml-1 rtl:ml-0 rtl:mr-1">
+              <div className="ml-auto flex w-max flex-wrap justify-end xl:ml-1 rtl:ml-0 rtl:mr-1">
                 {actions.map((callToAction, index) => {
                   const action = callToAction as CallToActionType;
                   return (

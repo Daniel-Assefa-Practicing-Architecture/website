@@ -140,7 +140,7 @@ export function getContentHomeTwo(locale = 'en'): ContentProps {
       alt: project.title,
     })),
     isReversed: true,
-    isAfterContent: true,
+    isAfterContent: false,
   };
 }
 

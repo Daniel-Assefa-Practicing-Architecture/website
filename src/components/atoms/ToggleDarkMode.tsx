@@ -1,11 +1,13 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { IconMoon, IconSun } from '@tabler/icons-react';
 
 import { useTheme } from '~/components/atoms/Providers';
 
 const ToggleDarkMode = () => {
+  const t = useTranslations('Header');
   const { resolvedTheme, toggleTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -16,7 +18,7 @@ const ToggleDarkMode = () => {
 
   if (!mounted) {
     return (
-      <button type="button" className={buttonCls} aria-label="Toggle Dark Mode" disabled>
+      <button type="button" className={buttonCls} aria-label={t('toggleDark')} disabled>
         <IconMoon className="h-5 w-5" />
       </button>
     );
@@ -29,7 +31,7 @@ const ToggleDarkMode = () => {
       type="button"
       onClick={() => toggleTheme()}
       className={buttonCls}
-      aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+      aria-label={isDark ? t('switchToLight') : t('switchToDark')}
     >
       {isDark ? <IconSun className="h-5 w-5" /> : <IconMoon className="h-5 w-5" />}
     </button>

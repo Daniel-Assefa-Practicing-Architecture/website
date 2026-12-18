@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { useTranslations } from 'next-intl';
 import { HeroProps } from '~/shared/types';
 import CTA from '../common/CTA';
 
@@ -18,6 +19,7 @@ const ArchitecturalHero = ({
   callToAction2,
   videoSrc = HERO_VIDEO,
 }: ArchitecturalHeroProps) => {
+  const t = useTranslations('Home');
   const videoRef = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -84,9 +86,12 @@ const ArchitecturalHero = ({
         preload="none"
         aria-hidden
       />
-      <div className="pointer-events-none absolute inset-0 bg-primary-950/70" aria-hidden />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950 via-primary-900/45 to-primary-950/30"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary-950/90 via-primary-950/15 to-transparent"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-primary-950/75 via-primary-950/25 to-transparent"
         aria-hidden
       />
 
@@ -106,9 +111,9 @@ const ArchitecturalHero = ({
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col gap-2 border-t border-cream/20 pt-5 text-[0.68rem] font-medium uppercase tracking-[0.22em] text-cream/65 sm:flex-row sm:items-center sm:justify-between">
-          <span>Addis Ababa, Ethiopia</span>
-          <span>Architecture · Planning · Construction supervision</span>
+        <div className="mt-12 flex flex-col gap-2 border-t border-cream/20 pt-5 text-[0.68rem] font-medium tracking-[0.14em] text-cream/65 sm:flex-row sm:items-center sm:justify-between">
+          <span>{t('location')}</span>
+          <span>{t('disciplines')}</span>
         </div>
       </div>
     </section>

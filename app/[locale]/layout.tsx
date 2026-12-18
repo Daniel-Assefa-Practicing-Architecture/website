@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { SITE } from '~/config.js';
@@ -13,13 +13,21 @@ import CookieConsent from '~/components/widgets/CookieConsent';
 import BackToTop from '~/components/atoms/BackToTop';
 import { routing } from '~/i18n/routing';
 
-export const metadata: Metadata = {
-  title: {
-    template: `%s - ${SITE.name}`,
-    default: SITE.title,
-  },
-  description: SITE.description,
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Home' });
+  return {
+    title: {
+      template: `%s - ${t('title')}`,
+      default: t('title'),
+    },
+    description: t('description') || SITE.description,
+  };
+}
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

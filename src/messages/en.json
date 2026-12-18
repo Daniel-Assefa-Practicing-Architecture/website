@@ -5,11 +5,19 @@
     "contact": "Contact",
     "services": "Services",
     "pricing": "Consultation",
-    "about": "About",
+    "about": "Our people",
     "faqs": "FAQs",
     "terms": "Terms",
     "privacy": "Privacy",
-    "portfolio": "Portfolio"
+    "portfolio": "Portfolio",
+    "years": "18+ years",
+    "mainNavigation": "Main navigation",
+    "rssFeed": "RSS Feed",
+    "toggleMenu": "Toggle menu",
+    "selectLanguage": "Select language",
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "toggleDark": "Toggle dark mode"
   },
   "Cookie": {
     "title": "Cookies on this site",
@@ -20,7 +28,10 @@
   },
   "Home": {
     "title": "Daniel Assefa Building Consultant",
-    "subtitle": "Architecture, urban design, and construction care"
+    "subtitle": "Architecture, urban design, and construction care",
+    "location": "Addis Ababa, Ethiopia",
+    "disciplines": "Architecture · Planning · Construction supervision",
+    "description": "Architecture, urban design, and construction supervision across Ethiopia."
   },
   "Footer": {
     "studio": "Studio",
@@ -53,6 +64,73 @@
     "freeTrial": "Write to us",
     "free15Trial": "Book a consult",
     "free30Trial": "Start a project",
-    "popular": "Most requested"
+    "popular": "Most requested",
+    "free": "Free"
+  },
+  "Common": {
+    "openMap": "Open larger map"
+  },
+  "Blog": {
+    "title": "Blog"
+  },
+  "Services": {
+    "heroTitle": "Explore our services across the built and natural environments",
+    "heroSubtitle": "We offer a wide range of services that address every priority in the built and natural environments. Search below to learn more about our expertise, or use the filters to explore services by category.",
+    "filterLabel": "Services",
+    "searchPlaceholder": "Search services",
+    "all": "All",
+    "empty": "No services match your search.",
+    "discuss": "Discuss this service",
+    "startConversation": "Start a conversation",
+    "viewAll": "View all",
+    "howWeWork": "How we work",
+    "howWeWorkSubtitle": "A design and construction practice shaped by place, craft, and careful delivery across Ethiopia.",
+    "categoriesLabel": "Filter services by category",
+    "searchLabel": "Search services",
+    "discussAria": "Discuss this service"
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "From churches and campuses to housing and civic buildings, our projects across Ethiopia show how careful design and supervision shape everyday life. Discover the range of work we do.",
+    "previous": "Previous project",
+    "next": "Next project",
+    "exploreHeading": "Explore a selection of our projects:",
+    "viewAll": "View all projects",
+    "allProjects": "All projects",
+    "searchPlaceholder": "Search projects",
+    "all": "All",
+    "empty": "No projects match your filters.",
+    "loadMore": "Load more",
+    "client": "Client",
+    "location": "Location",
+    "year": "Year",
+    "sector": "Sector",
+    "cost": "Cost",
+    "tags": "Tags",
+    "overview": "Overview",
+    "challenges": "Design and construction challenges",
+    "gallery": "Project gallery",
+    "related": "Related projects",
+    "back": "Back to projects",
+    "getInTouchTitle": "Get in touch with us",
+    "getInTouchBody": "Have a similar project in mind? Talk to the studio in Addis Ababa about your site, brief, and timeline.",
+    "emailStudio": "Email the studio",
+    "callStudio": "Call the studio",
+    "contactPage": "Visit the contact page",
+    "groups": {
+      "church": "Churches",
+      "housing": "Housing",
+      "healthEducation": "Health & Education",
+      "commercialCivic": "Commercial & Civic"
+    },
+    "featuredLabel": "Featured project",
+    "viewProject": "View project",
+    "searchLabel": "Search projects",
+    "categoriesLabel": "Filter projects by sector",
+    "projectDetails": "Project details",
+    "galleryAlt": "Project image",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "moreProjects": "More projects"
   }
 }

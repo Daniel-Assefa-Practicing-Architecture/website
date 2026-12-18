@@ -47,7 +47,7 @@ const Contact = ({ header, content, items, form, mapEmbedUrl, mapTitle, id, hasB
         {mapEmbedUrl && (
           <div className="overflow-hidden rounded-[2rem] border border-ink/10 bg-cream dark:border-white/10 dark:bg-slate-800">
             <iframe
-              title={mapTitle || 'Studio location map'}
+              title={mapTitle}
               src={mapEmbedUrl}
               className="h-[min(30rem,70vh)] w-full border-0 lg:h-full lg:min-h-[30rem]"
               loading="lazy"

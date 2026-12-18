@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { IconWorld, IconChevronDown } from '@tabler/icons-react';
 
 import { useOnClickOutside } from '~/hooks/useOnClickOutside';
@@ -20,6 +20,7 @@ function setNextLocaleCookie(locale: string) {
 }
 
 const LanguageSelector = () => {
+  const t = useTranslations('Header');
   const locale = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useRef(null);
@@ -59,7 +60,7 @@ const LanguageSelector = () => {
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 transition-colors hover:bg-cream/70 hover:text-primary-700 focus:outline-none focus:ring-2 focus:ring-terracotta dark:text-stone-400 dark:hover:bg-white/5 dark:hover:text-highlight-300"
-        aria-label="Select Language"
+        aria-label={t('selectLanguage')}
         aria-expanded={isOpen}
       >
         <IconWorld className="h-5 w-5" />

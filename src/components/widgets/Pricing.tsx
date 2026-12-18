@@ -1,10 +1,14 @@
+import { useTranslations } from 'next-intl';
 import { CallToActionType, PricingProps } from '~/shared/types';
 import CTA from '../common/CTA';
 import Headline from '../common/Headline';
 import WidgetWrapper from '../common/WidgetWrapper';
 import { IconCheck } from '@tabler/icons-react';
 
-const Pricing = ({ header, prices, id, hasBackground = false }: PricingProps) => (
+const Pricing = ({ header, prices, id, hasBackground = false }: PricingProps) => {
+  const t = useTranslations('Pricing');
+
+  return (
   <WidgetWrapper id={id ? id : ''} hasBackground={hasBackground} containerClass="max-w-7xl">
     {header && (
       <Headline
@@ -57,7 +61,7 @@ const Pricing = ({ header, prices, id, hasBackground = false }: PricingProps) =>
                       hasRibbon ? 'text-cream' : 'text-ink dark:text-cream'
                     }`}
                   >
-                    {price === 0 ? 'Free' : `$${price}`}
+                    {price === 0 ? t('free') : `$${price}`}
                   </span>
                   {period && (
                     <span className={`text-sm ${hasRibbon ? 'text-cream/65' : 'text-stone-500'}`}>{period}</span>
@@ -99,6 +103,7 @@ const Pricing = ({ header, prices, id, hasBackground = false }: PricingProps) =>
         )}
     </div>
   </WidgetWrapper>
-);
+  );
+};
 
 export default Pricing;

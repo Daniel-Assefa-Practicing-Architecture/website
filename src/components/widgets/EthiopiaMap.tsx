@@ -1,5 +1,6 @@
 'use client';
 
+import { useTranslations } from 'next-intl';
 import { STUDIO_MAP_EMBED, STUDIO_MAP_LINK } from '~/shared/data/studio';
 
 type EthiopiaMapProps = {
@@ -21,6 +22,8 @@ const EthiopiaMap = ({
   mapEmbedUrl = STUDIO_MAP_EMBED,
   mapLinkUrl = STUDIO_MAP_LINK,
 }: EthiopiaMapProps) => {
+  const t = useTranslations('Common');
+
   return (
     <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-14">
@@ -42,7 +45,7 @@ const EthiopiaMap = ({
             rel="noopener noreferrer"
             className="mt-6 inline-flex items-center text-sm font-semibold text-primary-700 underline decoration-terracotta decoration-2 underline-offset-4 transition-colors hover:text-highlight-700 dark:text-highlight-300"
           >
-            Open larger map
+            {t('openMap')}
           </a>
         </div>
         <div className="lg:col-span-8">

@@ -284,6 +284,7 @@ type ContentProps = Widget & {
   content?: string;
   items?: Array<Item>;
   image?: Image;
+  gallery?: Array<Image>;
   isReversed?: boolean;
   isAfterContent?: boolean;
   /** Show the construction-site swing illustration beside the copy. */

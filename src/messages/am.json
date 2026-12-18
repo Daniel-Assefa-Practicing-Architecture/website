@@ -5,11 +5,19 @@
     "contact": "አድራሻ",
     "services": "አገልግሎቶች",
     "pricing": "ምክክር",
-    "about": "ስለ እኛ",
+    "about": "ሰዎቻችን",
     "faqs": "ተደጋጋሚ ጥያቄዎች",
     "terms": "ውሎች እና ሁኔታዎች",
     "privacy": "የግላዊነት ፖሊሲ",
-    "portfolio": "ፖርትፎሊዮ"
+    "portfolio": "ፖርትፎሊዮ",
+    "years": "ከ18 ዓመት በላይ",
+    "mainNavigation": "ዋና ዳሰሳ",
+    "rssFeed": "RSS ምግብ",
+    "toggleMenu": "ምናሌ ቀይር",
+    "selectLanguage": "ቋንቋ ይምረጡ",
+    "switchToLight": "ወደ ብርሃን ዘይቤ ይቀይሩ",
+    "switchToDark": "ወደ ጨለማ ዘይቤ ይቀይሩ",
+    "toggleDark": "ጨለማ ዘይቤ ቀይር"
   },
   "Cookie": {
     "title": "ኩኪዎች በዚህ ጣቢያ",
@@ -20,7 +28,10 @@
   },
   "Home": {
     "title": "ዳንኤል አሰፋ የግንባታ አማካሪ",
-    "subtitle": "ሥነ ሕንፃ፣ የከተማ ንድፍ እና የግንባታ ክትትል"
+    "subtitle": "ሥነ ሕንፃ፣ የከተማ ንድፍ እና የግንባታ ክትትል",
+    "location": "አዲስ አበባ፣ ኢትዮጵያ",
+    "disciplines": "ሥነ ሕንፃ · ዕቅድ · የግንባታ ክትትል",
+    "description": "በኢትዮጵያ ሥነ ሕንፃ፣ የከተማ ንድፍ እና የግንባታ ክትትል።"
   },
   "Footer": {
     "studio": "ስቱዲዮ",
@@ -53,6 +64,73 @@
     "freeTrial": "ይጻፉልን",
     "free15Trial": "ምክክር ይያዙ",
     "free30Trial": "ፕሮጀክት ይጀምሩ",
-    "popular": "በብዛት የሚጠየቅ"
+    "popular": "በብዛት የሚጠየቅ",
+    "free": "ነጻ"
+  },
+  "Common": {
+    "openMap": "ትልቁን ካርታ ይክፈቱ"
+  },
+  "Blog": {
+    "title": "ብሎግ"
+  },
+  "Services": {
+    "heroTitle": "በተሠራውና በተፈጥሮ አካባቢዎች ውስጥ አገልግሎቶቻችንን ይመልከቱ",
+    "heroSubtitle": "በተሠራውና በተፈጥሮ አካባቢዎች ውስጥ ያሉን ቅድሚያዎች የሚመልሱ ሰፊ አገልግሎቶችን እናቀርባለን። ስለ ልምዳችን የበለጠ ለማወቅ ከታች ይፈልጉ፣ ወይም አገልግሎቶችን በምድብ ለማየት ማጣሪያዎቹን ይጠቀሙ።",
+    "filterLabel": "አገልግሎቶች",
+    "searchPlaceholder": "አገልግሎቶችን ይፈልጉ",
+    "all": "ሁሉም",
+    "empty": "ከፍለጋዎ ጋር የሚዛመድ አገልግሎት አልተገኘም።",
+    "discuss": "ይህን አገልግሎት ይወያዩ",
+    "startConversation": "ውይይት ይጀምሩ",
+    "viewAll": "ሁሉንም ይመልከቱ",
+    "howWeWork": "እንዴት እንሠራለን",
+    "howWeWorkSubtitle": "በኢትዮጵያ ውስጥ በቦታ፣ በባህል እና በጥንቃቄ የሚመራ የንድፍ እና የግንባታ ልምድ።",
+    "categoriesLabel": "አገልግሎቶችን በምድብ ያጣሩ",
+    "searchLabel": "አገልግሎቶችን ይፈልጉ",
+    "discussAria": "ይህን አገልግሎት ይወያዩ"
+  },
+  "Projects": {
+    "title": "ፕሮጀክቶች",
+    "subtitle": "ከቤተ ክርስቲያኖችና ከካምፓሶች እስከ መኖሪያና ሕዝባዊ ሕንፃዎች፣ በኢትዮጵያ ያሉን ፕሮጀክቶች ጥንቃቄ ያለው ንድፍና ክትትል ዕለታዊ ሕይወትን እንዴት እንደሚቀርጽ ያሳያሉ። የምንሠራውን ሥራ ዓይነት ይመልከቱ።",
+    "previous": "ያለፈው ፕሮጀክት",
+    "next": "ቀጣይ ፕሮጀክት",
+    "exploreHeading": "የተመረጡ ፕሮጀክቶቻችንን ይመልከቱ፡",
+    "viewAll": "ሁሉንም ፕሮጀክቶች ይመልከቱ",
+    "allProjects": "ሁሉም ፕሮጀክቶች",
+    "searchPlaceholder": "ፕሮጀክቶችን ይፈልጉ",
+    "all": "ሁሉም",
+    "empty": "ከማጣሪያዎ ጋር የሚዛመድ ፕሮጀክት አልተገኘም።",
+    "loadMore": "ተጨማሪ አሳይ",
+    "client": "ደንበኛ",
+    "location": "አድራሻ",
+    "year": "ዓመት",
+    "sector": "ዘርፍ",
+    "cost": "ወጪ",
+    "tags": "መለያዎች",
+    "overview": "አጠቃላይ እይታ",
+    "challenges": "የንድፍ እና የግንባታ ተግዳሮቶች",
+    "gallery": "የፕሮጀክት ምስሎች",
+    "related": "ተዛማጅ ፕሮጀክቶች",
+    "back": "ወደ ፕሮጀክቶች ተመለስ",
+    "getInTouchTitle": "እኛን ያግኙን",
+    "getInTouchBody": "ተመሳሳይ ፕሮጀክት በማሰብ ላይ ነዎት? ስለ ጣቢያዎ፣ ስለ ብሪፍዎ እና ስለ ጊዜ ሰሌዳዎ ከአዲስ አበባው ስቱዲዮ ጋር ይነጋገሩ።",
+    "emailStudio": "ስቱዲዮውን በኢሜይል ያግኙ",
+    "callStudio": "ስቱዲዮውን በስልክ ያግኙ",
+    "contactPage": "የአድራሻ ገጹን ይጎብኙ",
+    "groups": {
+      "church": "ቤተ ክርስቲያኖች",
+      "housing": "መኖሪያ ቤቶች",
+      "healthEducation": "ጤና እና ትምህርት",
+      "commercialCivic": "ንግድ እና ሕዝባዊ"
+    },
+    "featuredLabel": "የተመረጠ ፕሮጀክት",
+    "viewProject": "ፕሮጀክቱን ይመልከቱ",
+    "searchLabel": "ፕሮጀክቶችን ይፈልጉ",
+    "categoriesLabel": "ፕሮጀክቶችን በዘርፍ ያጣሩ",
+    "projectDetails": "የፕሮጀክት ዝርዝር",
+    "galleryAlt": "የፕሮጀክት ምስል",
+    "prevProject": "ያለፈው ፕሮጀክት",
+    "nextProject": "ቀጣይ ፕሮጀክት",
+    "moreProjects": "ተጨማሪ ፕሮጀክቶች"
   }
 }

@@ -42,7 +42,7 @@ const Footer2 = () => {
             <Link href="/" className="inline-flex items-center">
               <Image
                 src="/Logo.svg"
-                alt="Daniel Assefa Building Consultant"
+                alt={t('practice')}
                 width={104}
                 height={104}
                 className="h-24 w-24 rounded-full bg-cream object-contain p-2"

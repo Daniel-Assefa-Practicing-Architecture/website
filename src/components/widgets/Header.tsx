@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { IconRss } from '@tabler/icons-react';
 import { useOnClickOutside } from '~/hooks/useOnClickOutside';
 import ToggleDarkMode from '~/components/atoms/ToggleDarkMode';
@@ -14,7 +14,7 @@ import { CallToActionType } from '~/shared/types';
 import { useTranslations } from 'next-intl';
 
 const navLinkClass =
-  'flex items-center rounded-full px-3.5 py-2 text-sm font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-cream/60 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300';
+  'flex w-full items-center justify-between rounded-full px-3.5 py-2.5 text-base font-medium tracking-wide text-ink/80 transition-colors duration-150 hover:bg-cream/60 hover:text-primary-700 dark:text-stone-300 dark:hover:bg-white/5 dark:hover:text-highlight-300 md:w-auto md:justify-start md:py-2 md:text-sm';
 
 const Header = () => {
   const t = useTranslations();
@@ -61,27 +61,44 @@ const Header = () => {
     setIsDropdownOpen(updatedIsDropdownOpen as boolean[]);
   });
 
+  useEffect(() => {
+    if (!isToggleMenuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    if (window.matchMedia('(max-width: 767px)').matches) {
+      document.body.style.overflow = 'hidden';
+    }
+
+    const closeOnDesktop = () => {
+      if (window.innerWidth >= 768) {
+        setIsToggleMenuOpen(false);
+        setIsDropdownOpen(updatedIsDropdownOpen as boolean[]);
+      }
+    };
+
+    window.addEventListener('resize', closeOnDesktop);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('resize', closeOnDesktop);
+    };
+  }, [isToggleMenuOpen]);
+
   return (
     <header
-      className={`top-0 z-40 mx-auto w-full flex-none border-b border-ink/10 bg-paper/90 backdrop-blur-md transition-all duration-100 ease-in dark:border-white/10 dark:bg-slate-950/90 ${
+      className={`top-0 z-40 w-full flex-none border-b border-ink/10 bg-paper/95 backdrop-blur-md transition-all duration-100 ease-in dark:border-white/10 dark:bg-slate-950/95 ${
         isSticky ? 'sticky' : 'relative'
-      } ${isToggleMenuOpen ? 'h-screen md:h-auto' : 'h-auto'}`}
+      } ${isToggleMenuOpen ? 'max-md:fixed max-md:inset-0 max-md:z-50 max-md:h-svh md:h-auto' : 'h-auto'}`}
       id="header"
     >
-      <div className="mx-auto flex w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <div
-          className={`flex items-center justify-between py-4 md:py-0 ${
-            isToggleMenuOpen
-              ? 'border-b border-ink/10 bg-paper dark:border-white/10 dark:bg-slate-950 md:border-none md:bg-transparent'
-              : ''
-          }`}
-        >
+      <div className="mx-auto flex h-full w-full max-w-7xl flex-col px-4 sm:px-6 md:h-auto md:flex-row md:items-center md:justify-between lg:px-8">
+        <div className="flex w-full items-center justify-between py-4 md:w-auto md:py-0">
           <Link
             className="flex items-center"
             href="/"
-            onClick={() =>
-              isToggleMenuOpen ? handleToggleMenuOnClick() : setIsDropdownOpen(updatedIsDropdownOpen as boolean[])
-            }
+            onClick={() => {
+              if (isToggleMenuOpen) handleToggleMenuOnClick();
+              setIsDropdownOpen(updatedIsDropdownOpen as boolean[]);
+            }}
           >
             <Logo />
           </Link>
@@ -90,15 +107,16 @@ const Header = () => {
             <ToggleMenu handleToggleMenuOnClick={handleToggleMenuOnClick} isToggleMenuOpen={isToggleMenuOpen} />
           </div>
         </div>
+
         <nav
-          className={`${isToggleMenuOpen ? 'block' : 'hidden'} h-screen md:flex md:h-auto md:items-center md:overflow-visible ${
-            position === 'right' ? 'justify-end' : position === 'left' ? 'justify-start' : 'justify-center'
-          } w-auto overflow-y-auto text-ink dark:text-stone-200`}
-          aria-label="Main navigation"
+          className={`${isToggleMenuOpen ? 'flex' : 'hidden'} min-h-0 w-full flex-1 flex-col overflow-y-auto pb-28 md:flex md:w-auto md:flex-none md:flex-row md:items-center md:overflow-visible md:pb-0 ${
+            position === 'right' ? 'md:justify-end' : position === 'left' ? 'md:justify-start' : 'md:justify-center'
+          } text-ink dark:text-stone-200`}
+          aria-label={t('Header.mainNavigation')}
         >
           <ul
             ref={ref}
-            className="mt-4 mb-36 flex w-full flex-col gap-1 text-lg md:m-0 md:flex-row md:items-center md:gap-0.5 md:self-center md:text-base"
+            className="flex w-full flex-col gap-1 pt-2 text-lg md:m-0 md:flex-row md:items-center md:gap-0.5 md:pt-0 md:text-base"
           >
             {links &&
               links.map(({ label, href, icon: Icon, links }, index) => (
@@ -111,19 +129,19 @@ const Header = () => {
                         onClick={() => handleDropdownOnClick(index)}
                         aria-expanded={!!isDropdownOpen[index]}
                       >
-                        {t(label || '')}{' '}
+                        <span>{t(label || '')}</span>
                         {Icon && (
                           <Icon
                             className={`${
                               isDropdownOpen[index] ? 'rotate-180' : ''
-                            } ml-1 hidden h-3.5 w-3.5 transition-transform md:inline`}
+                            } ml-1 h-3.5 w-3.5 transition-transform`}
                           />
                         )}
                       </button>
                       <ul
                         className={`${
-                          isDropdownOpen[index] ? 'mt-1 block' : 'md:hidden'
-                        } z-[60] rounded-2xl border border-ink/10 bg-paper p-2 pl-4 font-medium shadow-xl dark:border-white/10 dark:bg-slate-900 md:absolute md:min-w-[220px] md:pl-2`}
+                          isDropdownOpen[index] ? 'mt-1 flex' : 'hidden'
+                        } flex-col gap-0.5 pl-3 md:absolute md:left-0 md:top-full md:z-[60] md:mt-2 md:min-w-[220px] md:rounded-2xl md:border md:border-ink/10 md:bg-paper md:p-2 md:pl-2 md:shadow-xl md:dark:border-white/10 md:dark:bg-slate-900`}
                       >
                         {links.map(({ label: label2, href: href2 }, index2) => (
                           <li key={`item-link-${index2}`}>
@@ -144,7 +162,10 @@ const Header = () => {
                     <Link
                       className={navLinkClass}
                       href={href as string}
-                      onClick={() => (isToggleMenuOpen ? handleToggleMenuOnClick() : handleDropdownOnClick(index))}
+                      onClick={() => {
+                        if (isToggleMenuOpen) handleToggleMenuOnClick();
+                        handleCloseDropdownOnClick(index);
+                      }}
                     >
                       {t(label || '')}
                     </Link>
@@ -153,10 +174,11 @@ const Header = () => {
               ))}
           </ul>
         </nav>
+
         <div
           className={`${
-            isToggleMenuOpen ? 'block' : 'hidden'
-          } fixed bottom-0 left-0 w-full justify-end border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 md:static md:mb-0 md:flex md:w-auto md:items-center md:self-center md:border-none md:bg-transparent md:p-0`}
+            isToggleMenuOpen ? 'flex' : 'hidden'
+          } fixed inset-x-0 bottom-0 z-50 w-full items-center justify-between border-t border-ink/10 bg-paper p-4 dark:border-white/10 dark:bg-slate-950 md:static md:z-auto md:w-auto md:justify-end md:border-none md:bg-transparent md:p-0`}
         >
           <div className="flex w-full items-center justify-between md:w-auto md:gap-2">
             {showToggleTheme && <ToggleDarkMode />}
@@ -168,7 +190,7 @@ const Header = () => {
             {showRssFeed && (
               <Link
                 className="inline-flex items-center rounded-full p-2.5 text-sm text-ink/60 hover:bg-cream/70 hover:text-primary-700 focus:outline-none dark:text-stone-400 dark:hover:bg-white/5"
-                aria-label="RSS Feed"
+                aria-label={t('Header.rssFeed')}
                 href=""
               >
                 <IconRss className="h-5 w-5" />

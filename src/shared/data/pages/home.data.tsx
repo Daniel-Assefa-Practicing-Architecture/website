@@ -1,4 +1,13 @@
-import { IconClock, IconMail, IconMapPin, IconPhoneCall } from '@tabler/icons-react';
+import {
+  IconClock,
+  IconHeartHandshake,
+  IconHomeEco,
+  IconMail,
+  IconMapPin,
+  IconPhoneCall,
+  IconRuler2,
+  IconThumbUp,
+} from '@tabler/icons-react';
 import {
   CallToActionProps,
   ContactProps,
@@ -7,7 +16,7 @@ import {
   FeaturesProps,
   HeroProps,
   SocialProofProps,
-  StepsProps,
+  StatsProps,
 } from '../../types';
 import amCopy from '../copy-am.json';
 import { pick } from '../locale';
@@ -84,55 +93,101 @@ export function getContentHomeOne(locale = 'en'): ContentProps {
       'Daniel Assefa Building Consultant leads design from first idea to completed building. The studio brings more than 18 years of residential, commercial, civic, and sacred work across Ethiopia, with a focus on careful construction, budgeting, and lasting craft.',
       amCopy.aboutLead,
     ),
-    items: [
-      { title: pick(locale, '18+ years of practice', amCopy.statYears), description: pick(locale, 'Design, supervision, and administration.', amCopy.statYearsDesc) },
-      { title: pick(locale, '110+ projects', amCopy.statProjects), description: pick(locale, 'Housing, churches, campuses, hospitals, and civic work.', amCopy.statProjectsDesc) },
-      { title: pick(locale, '50+ clients', amCopy.statClients), description: pick(locale, 'Congregations, universities, families, and public agencies.', amCopy.statClientsDesc) },
-    ],
     image: { src: mediaUrl('/images/church.jpg'), alt: pick(locale, 'Architecture across Ethiopia', 'በኢትዮጵያ ሥነ ሕንፃ') },
     isReversed: false,
     isAfterContent: false,
   };
 }
 
+export function getStatsHome(locale = 'en'): StatsProps {
+  return {
+    id: 'stats-on-home',
+    hasBackground: false,
+    items: [
+      { title: 18, description: pick(locale, 'Years of practice', amCopy.yearsPractice) },
+      { title: 110, description: pick(locale, 'Projects', amCopy.projects) },
+      { title: 50, description: pick(locale, 'Clients', amCopy.clients) },
+      { title: 4, description: pick(locale, 'Church renovations', amCopy.churchRenovations) },
+    ],
+  };
+}
+
 export function getContentHomeTwo(locale = 'en'): ContentProps {
+  const featured = getFeaturedProjects(locale);
   return {
     id: 'contentOne-on-home-two',
     hasBackground: true,
-    header: { title: pick(locale, 'Design philosophy', amCopy.philosophyTitle) },
+    header: {
+      title: pick(locale, 'Design philosophy', amCopy.philosophyTitle),
+      subtitle: pick(
+        locale,
+        'Architecture should inspire, protect, and connect people to their surroundings while respecting the natural world. That philosophy drives every decision, from first concept to final construction across Ethiopia.',
+        amCopy.missionSubtitle,
+      ),
+    },
     content: pick(
       locale,
       'The practice teaches sustainable design, sits on architectural juries, and studies the quiet details that make a city feel like home. Architecture should inspire, protect, and connect people to their surroundings while respecting the natural world.',
       amCopy.philosophyLead,
     ),
-    items: getFeaturedProjects(locale).slice(0, 6).map((project) => ({ title: project.title })),
+    items: featured.slice(0, 6).map((project) => ({ title: project.title })),
+    gallery: featured.slice(0, 3).map((project) => ({
+      src: project.coverImage,
+      alt: project.title,
+    })),
     isReversed: true,
     isAfterContent: true,
-    showConstruction: true,
   };
 }
 
-export function getStepsHome(locale = 'en'): StepsProps {
+export function getSelectedProjectsHome(locale = 'en') {
   return {
-    id: 'steps-on-home',
+    title: pick(locale, 'Selected work', 'የተመረጡ ሥራዎች'),
+    subtitle: pick(
+      locale,
+      'A few of the buildings and places shaped by the studio across Ethiopia, from churches and campuses to housing and civic life.',
+      'በኢትዮጵያ በስቱዲዮው ከተነደፉና ከተሠሩ ሕንፃዎች የተወሰኑት፤ ከቤተ ክርስቲያንና ከካምፓስ እስከ መኖሪያና ሕዝባዊ ሕይወት።',
+    ),
+    ctaLabel: pick(locale, 'View all projects', 'ሁሉንም ፕሮጀክቶች ይመልከቱ'),
+    projects: getFeaturedProjects(locale).slice(0, 4),
+  };
+}
+
+export function getValuesHome(locale = 'en'): FeaturesProps {
+  return {
+    id: 'values-on-home',
     hasBackground: false,
-    isReversed: false,
-    isImageDisplayed: true,
-    image: { src: mediaUrl('/images/bole-med.png'), alt: 'Bole Medhanealem Church' },
     header: {
-      title: pick(locale, 'Education and practice', amCopy.stepsTitle),
+      title: pick(locale, 'Our values', amCopy.valuesTitle),
       subtitle: pick(
         locale,
-        'From Addis Ababa University to leading the practice that became Daniel Assefa Building Consultant.',
-        amCopy.stepsSubtitle,
+        'How the studio works with clients, contractors, and communities in Ethiopia.',
+        'ከደንበኞች፣ ከተቋራጮች እና ከማኅበረሰቦች ጋር በኢትዮጵያ እንዴት እንደምንሠራ።',
       ),
     },
+    isAfterContent: true,
+    columns: 2,
     items: [
-      { title: pick(locale, 'B.Sc. Architecture and Urban Planning', amCopy.step1), description: pick(locale, 'Addis Ababa University, 1988.', amCopy.step1Desc) },
-      { title: pick(locale, 'Project Architect, Ministry of Planning', amCopy.step2), description: pick(locale, '1988-1993. Blueprints, regulations, and multidisciplinary master plans.', amCopy.step2Desc) },
-      { title: pick(locale, 'Architect and Property Administrator, Ayat', amCopy.step3), description: pick(locale, '1993-1997. Tenant relations and maintenance for 100+ residential units.', amCopy.step3Desc) },
-      { title: pick(locale, 'M.A. Environmental Planning and Landscape Design', amCopy.step4), description: pick(locale, 'Addis Ababa University, 2015.', amCopy.step4Desc) },
-      { title: pick(locale, 'Senior Architect and Manager', amCopy.step5), description: pick(locale, 'Daniel Assefa Building Consultant PLC, 2008–present. 67 blueprints, four church renovations, and a team of eight junior architects.', amCopy.step5Desc) },
+      {
+        title: pick(locale, 'Careful craft', amCopy.valueCraft),
+        description: pick(locale, 'Detail, material, and construction quality matter at every stage.', amCopy.valueCraftDesc),
+        icon: IconThumbUp,
+      },
+      {
+        title: pick(locale, 'Respect for place', amCopy.valuePlace),
+        description: pick(locale, 'Design responds to climate, culture, and the Ethiopian context.', amCopy.valuePlaceDesc),
+        icon: IconHomeEco,
+      },
+      {
+        title: pick(locale, 'Clarity', amCopy.valueClarity),
+        description: pick(locale, 'Documents, budgets, and site decisions stay clear and actionable.', amCopy.valueClarityDesc),
+        icon: IconRuler2,
+      },
+      {
+        title: pick(locale, 'Stewardship', amCopy.valueSteward),
+        description: pick(locale, 'We honour clients, contractors, and the people who will use the building.', amCopy.valueStewardDesc),
+        icon: IconHeartHandshake,
+      },
     ],
   };
 }
@@ -233,8 +288,9 @@ export const heroHome = getHeroHome('en');
 export const socialProofHome = getSocialProofHome();
 export const featuresHome = getFeaturesHome('en');
 export const contentHomeOne = getContentHomeOne('en');
+export const statsHome = getStatsHome('en');
+export const valuesHome = getValuesHome('en');
 export const contentHomeTwo = getContentHomeTwo('en');
-export const stepsHome = getStepsHome('en');
 export const faqs2Home = getFaqs2Home('en');
 export const contactHome = getContactHome('en');
 export const callToAction2Home = getCallToAction2Home('en');

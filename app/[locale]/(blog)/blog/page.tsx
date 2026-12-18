@@ -1,22 +1,30 @@
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Image from 'next/image';
+import { getTranslations } from 'next-intl/server';
 import { Link } from '~/i18n/navigation';
 import { findLatestPosts } from '~/utils/posts';
 
-export const metadata: Metadata = {
-  title: 'Blog',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Blog' });
+  return { title: t('title') };
+}
 
 async function BlogBody({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Blog' });
   const posts = (await findLatestPosts({ locale, count: 48 })).reverse();
 
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24 lg:px-8">
       <header className="mb-12 max-w-3xl md:mb-16">
         <h1 className="font-heading text-balance text-5xl font-normal leading-[1.0] tracking-[-0.035em] text-ink dark:text-cream md:text-6xl lg:text-7xl">
-          Blog
+          {t('title')}
         </h1>
       </header>
       <div className="grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">

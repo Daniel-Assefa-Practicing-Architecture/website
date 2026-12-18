@@ -2,11 +2,18 @@ import type { Metadata } from 'next';
 import fs from 'fs';
 import path from 'path';
 import md from 'markdown-it';
+import { getTranslations } from 'next-intl/server';
 import LocalePage from '~/components/common/LocalePage';
 
-export const metadata: Metadata = {
-  title: 'Terms and conditions',
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Header' });
+  return { title: t('terms') };
+}
 
 export default function Page({ params }: { params: Promise<{ locale: string }> }) {
   return (

@@ -10,13 +10,15 @@ const Content = ({
   content,
   items,
   image,
+  gallery,
   isReversed,
   isAfterContent,
   showConstruction = false,
   id,
   hasBackground = false,
 }: ContentProps) => {
-  const hasMedia = Boolean(image) || showConstruction;
+  const hasGallery = Boolean(gallery && gallery.length > 0);
+  const hasMedia = Boolean(image) || showConstruction || hasGallery;
 
   return (
     <WidgetWrapper
@@ -80,8 +82,43 @@ const Content = ({
           </div>
 
           {hasMedia && (
-            <div className="mt-10 md:mt-0 md:basis-1/2" aria-hidden={showConstruction ? undefined : true}>
-              {showConstruction ? (
+            <div
+              className="mt-10 md:mt-0 md:basis-1/2"
+              aria-hidden={!hasGallery && !showConstruction ? true : undefined}
+            >
+              {hasGallery ? (
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  {gallery!.map((item, index) => (
+                    <div
+                      key={`content-gallery-${index}`}
+                      className={`relative overflow-hidden rounded-[1.5rem] bg-cream dark:bg-slate-800 sm:rounded-[2rem] ${
+                        index === 0 ? 'col-span-2' : ''
+                      }`}
+                    >
+                      <Image
+                        className={`w-full object-cover ${
+                          index === 0
+                            ? 'aspect-[16/9]'
+                            : 'aspect-[4/5]'
+                        }`}
+                        src={item.src}
+                        width={index === 0 ? 960 : 480}
+                        height={index === 0 ? 540 : 600}
+                        alt={item.alt}
+                        sizes={
+                          index === 0
+                            ? '(max-width: 768px) 100vw, 36rem'
+                            : '(max-width: 768px) 50vw, 18rem'
+                        }
+                        loading="lazy"
+                        decoding="async"
+                        {...(typeof item.src === 'object' ? { placeholder: 'blur' as const } : {})}
+                        quality={70}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : showConstruction ? (
                 <div className="construction-swing--inline mx-auto flex max-w-xl items-center justify-center rounded-[2rem] bg-cream/60 p-6 dark:bg-slate-900 md:p-8">
                   <ConstructionSwing />
                 </div>

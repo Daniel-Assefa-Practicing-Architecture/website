@@ -1,45 +1,37 @@
 import type { Metadata } from 'next';
 import LocalePage from '~/components/common/LocalePage';
-import Contact from '~/components/widgets/Contact';
-import FAQs from '~/components/widgets/FAQs';
-import Features from '~/components/widgets/Features';
-import Features4 from '~/components/widgets/Features4';
-import Hero2 from '~/components/widgets/Hero2';
-import Stats from '~/components/widgets/Stats';
-import Steps from '~/components/widgets/Steps';
 import Team from '~/components/widgets/Team';
-import {
-  getContactAbout,
-  getFaqsAbout,
-  getFeaturesAbout,
-  getFeaturesFourAbout,
-  getFeaturesFourAboutTwo,
-  getHero2About,
-  getStatsAbout,
-  getStepsAbout,
-  getTeamAbout,
-} from '~/shared/data/pages/about.data';
+import { getHeroAbout, getTeamAbout } from '~/shared/data/pages/about.data';
 
-export const metadata: Metadata = {
-  title: 'About us',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const title = getHeroAbout(locale).title;
+  return { title: typeof title === 'string' ? title : 'About' };
+}
 
 export default function Page({ params }: { params: Promise<{ locale: string }> }) {
   return (
     <LocalePage params={params}>
-      {(locale) => (
-        <>
-          <Hero2 {...getHero2About(locale)} />
-          <Stats {...getStatsAbout(locale)} />
-          <Features4 {...getFeaturesFourAbout(locale)} />
-          <Features4 {...getFeaturesFourAboutTwo(locale)} />
-          <Team {...getTeamAbout(locale)} />
-          <Steps {...getStepsAbout(locale)} />
-          <Features {...getFeaturesAbout(locale)} />
-          <FAQs {...getFaqsAbout(locale)} />
-          <Contact {...getContactAbout(locale)} />
-        </>
-      )}
+      {(locale) => {
+        const hero = getHeroAbout(locale);
+        return (
+          <>
+            <section className="mx-auto max-w-7xl px-4 pb-4 pt-16 sm:px-6 md:pt-24 lg:px-8">
+              <div className="max-w-4xl">
+                <h1 className="font-heading text-balance text-5xl font-normal leading-[1.0] tracking-[-0.035em] text-ink dark:text-cream sm:text-6xl lg:text-7xl">
+                  {hero.title}
+                </h1>
+                {hero.subtitle && (
+                  <p className="mt-6 max-w-2xl text-lg leading-relaxed text-stone-600 dark:text-stone-400 md:text-xl">
+                    {hero.subtitle}
+                  </p>
+                )}
+              </div>
+            </section>
+            <Team {...getTeamAbout(locale)} />
+          </>
+        );
+      }}
     </LocalePage>
   );
 }
